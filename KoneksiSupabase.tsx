@@ -148,3 +148,20 @@ export function KoneksiSupabase() {
 }
 
 export default KoneksiSupabase;
+export function ensureRiwayatVersiKoneksiSupabase() {
+  try {
+    const kunci = "riwayat_versi_koneksi_supabase";
+    if (!localStorage.getItem(kunci)) {
+      localStorage.setItem(
+        kunci,
+        JSON.stringify([
+          {
+            versi: "supabase-v1",
+            tanggal: new Date().toISOString(),
+            keterangan: "Koneksi Supabase langsung, Profil SPPG tersimpan permanen",
+          },
+        ])
+      );
+    }
+  } catch {}
+}
