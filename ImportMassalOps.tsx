@@ -1,13 +1,9 @@
+import { api as apiSupabase } from './core';
 import React, { useEffect, useRef, useState } from 'react';
 import { Download, Upload, X } from 'lucide-react';
 import { fmtRp, todayISO } from './format';
 
-const apiLocal = async (action: string, args: any) => {
-  const res = await fetch('actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, args }) });
-  const j: any = await res.json().catch(() => ({}));
-  if (!res.ok || j.error) throw new Error(String(j.error || 'Gagal memuat data'));
-  return j.data;
-};
+const apiLocal = apiSupabase;
 const fetchAllLocal = async (collection: string) => {
   const out: any[] = []; let cur: any = undefined;
   do { const d: any = await apiLocal('records.list', { collection, limit: 100, cursor: cur }); out.push(...(d?.records || [])); cur = d?.next_cursor; } while (cur);
@@ -502,3 +498,4 @@ export default function ImportMassalOps() {
     </div>}
   </>;
 }
+

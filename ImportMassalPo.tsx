@@ -1,13 +1,9 @@
+import { api as apiSupabase } from './core';
 import React, { useEffect, useRef, useState } from 'react';
 import { Download, Upload } from 'lucide-react';
 import { fmtRp, todayISO } from './format';
 
-const apiLocal = async (action: string, args: any) => {
-  const res = await fetch('actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, args }) });
-  const j: any = await res.json().catch(() => ({}));
-  if (!res.ok || j.error) throw new Error(String(j.error || 'Gagal memuat data'));
-  return j.data;
-};
+const apiLocal = apiSupabase;
 const fetchAllLocal = async (collection: string) => {
   const out: any[] = []; let cur: any = undefined;
   do { const d: any = await apiLocal('records.list', { collection, limit: 100, cursor: cur }); out.push(...(d?.records || [])); cur = d?.next_cursor; } while (cur);
@@ -617,3 +613,4 @@ export default function ImportMassalPo() {
     <div className="mt-5"><h4 className="font-extrabold text-[14px]">Log Import</h4><div className="overflow-x-auto scroll-thin mt-2"><table className="w-full min-w-[860px]"><thead><tr><th className="th">Tanggal</th><th className="th">User</th><th className="th">Nama File</th><th className="th text-right">Sukses</th><th className="th text-right">Gagal</th><th className="th">Batch</th></tr></thead><tbody>{[...logs].sort((a: any, b: any) => String(b.value?.waktu || '').localeCompare(String(a.value?.waktu || ''))).map((r: any) => { const v = r.value || {}; return <tr key={r.id}><td className="td whitespace-nowrap">{String(v.waktu || v.tanggal || '-')}</td><td className="td [overflow-wrap:anywhere]">{String(v.user || v.nama || '-')}</td><td className="td [overflow-wrap:anywhere]">{String(v.namaFile || '-')}</td><td className="td num text-right">{Number(v.sukses ?? v.jumlahValid ?? 0)}</td><td className="td num text-right">{Number(v.gagal ?? v.jumlahGagal ?? 0)}</td><td className="td [overflow-wrap:anywhere]">{String(v.batch_import || v.batch || v.batchId || '-')}</td></tr>; })}{!loadingLog && logs.length === 0 && <tr><td className="td" colSpan={6}>Belum ada Log Import.</td></tr>}{loadingLog && <tr><td className="td" colSpan={6}>Memuat Log Import…</td></tr>}</tbody></table></div></div>
   </section>;
 }
+

@@ -1,3 +1,4 @@
+import { api as apiSupabase } from './core';
 import React, { useEffect, useMemo, useState } from 'react';
 import { fmtRp, todayISO } from './format';
 import kopBgnUrl from "./assets/093cbddffeb988e5-kop_bgn.png";
@@ -20,12 +21,7 @@ import logoBgnKopUrl from "./assets/c67ad16ac1aff816-logo_bgn_kop.png";
 // Dibatalkan via Jurnal Pembalik: tidak dihitung (data asli tetap ada).
 // 1 pembayaran = 1x tampil; banyak item = 1 baris per item.
 
-const apiLocal = async (action: string, args: any) => {
-  const res = await fetch('actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, args }) });
-  const j: any = await res.json().catch(() => ({}));
-  if (!res.ok || j.error) throw new Error(String(j.error || 'Gagal memuat data'));
-  return j.data;
-};
+const apiLocal = apiSupabase;
 const fetchAllLocal = async (collection: string) => {
   const out: any[] = []; let cur: any = undefined;
   do { const d: any = await apiLocal('records.list', { collection, limit: 100, cursor: cur }); out.push(...(d?.records || [])); cur = d?.next_cursor; } while (cur);
@@ -667,3 +663,4 @@ export default function BukuBantuDanaOperasional() {
     </section>
   );
 }
+
