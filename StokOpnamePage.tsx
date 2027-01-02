@@ -1,12 +1,8 @@
+import { api as apiSupabase } from './core';
 import React, { useEffect, useState } from 'react';
 import { fmtRp, todayISO } from './format';
 
-const apiLocal = async (action: string, args: any) => {
-  const res = await fetch('actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, args }) });
-  const j: any = await res.json().catch(() => ({}));
-  if (!res.ok || j.error) throw new Error(String(j.error || 'Gagal memuat data'));
-  return j.data;
-};
+const apiLocal = apiSupabase;
 const fetchAllLocal = async (collection: string) => {
   const out: any[] = []; let cur: any = undefined;
   do { const d: any = await apiLocal('records.list', { collection, limit: 100, cursor: cur }); out.push(...(d?.records || [])); cur = d?.next_cursor; } while (cur);
@@ -208,3 +204,4 @@ export default function StokOpnamePage() {
     <div className="card mt-4 overflow-hidden"><div className="p-4"><h3 className="font-extrabold text-[15px]">Hasil Stok Opname</h3><p className="text-[12px] text-slate-500 mt-1">Penyesuaian dari opname Disetujui tercatat di Mutasi Persediaan (sumber Stok Opname). Opname Draft belum mengubah Persediaan.</p></div><div className="overflow-x-auto scroll-thin"><table className="w-full min-w-[1080px]"><thead><tr><th className="th">Tanggal Opname</th><th className="th">No Berita Acara</th><th className="th">Barang</th><th className="th text-right">Stok Sistem</th><th className="th text-right">Stok Fisik</th><th className="th text-right">Selisih</th><th className="th text-right">Harga Satuan</th><th className="th text-right">Nilai Selisih</th><th className="th">Keterangan</th><th className="th">Status</th><th className="th">Penyesuaian</th><th className="th">Aksi</th></tr></thead><tbody>{opnameTampil.map((r: any) => { const v = r.value || {}; const perluTerapkan = !v.penyesuaianDiterapkan && (String(v.status || '') === 'Draft' || String(v.status || '') === 'Disetujui'); return <tr key={r.id}><td className="td whitespace-nowrap">{fmtDDMMYYYY(String(v.tanggalOpname || v.tanggal || ''))}</td><td className="td [overflow-wrap:anywhere]">{String(v.noBA || v.noBeritaAcara || '-')}</td><td className="td [overflow-wrap:anywhere]">{String(v.barang || '-')}{v.kode ? ` • ${String(v.kode)}` : ''}<div className="text-[11px] text-slate-500">Satuan: {String(v.satuan || '-')}</div></td><td className="td num" style={{ textAlign: 'right' }}>{fmtQty(numOf(v.stokSistem ?? v.stokBuku))}</td><td className="td num" style={{ textAlign: 'right' }}>{fmtQty(numOf(v.stokFisik))}</td><td className="td num font-bold" style={{ textAlign: 'right' }}>{fmtQty(numOf(v.selisih))}</td><td className="td num" style={{ textAlign: 'right' }}>{fmtRp(numOf(v.hargaSatuan ?? v.harga))}</td><td className="td num font-bold" style={{ textAlign: 'right' }}>{fmtRp(numOf(v.nilaiSelisih ?? v.nilai))}</td><td className="td [overflow-wrap:anywhere]">{String(v.keterangan || '-')}</td><td className="td"><span className="badge" style={{ background: String(v.status || '') === 'Disetujui' ? '#e6f4ec' : '#fef3c7', color: String(v.status || '') === 'Disetujui' ? '#0f6a4a' : '#b45309' }}>{String(v.status || 'Draft')}</span></td><td className="td">{v.penyesuaianDiterapkan ? 'Sudah diterapkan' : 'Belum diterapkan'}</td><td className="td whitespace-nowrap">{perluTerapkan ? <button type="button" className="btn btn-p !py-1.5 !px-2 !text-[11px]" disabled={saving} onClick={() => terapkan(r)}>{saving && approveId === String(r.id) ? 'Menerapkan…' : String(v.status || '') === 'Draft' ? 'Setujui & Sesuaikan Stok' : 'Terapkan Penyesuaian'}</button> : <span className="text-[11px] text-slate-500">—</span>}</td></tr>; })}{!loading && opnameTampil.length === 0 && <tr><td className="td" colSpan={12}>Belum ada Stok Opname.</td></tr>}{loading && <tr><td className="td" colSpan={12}>Memuat data…</td></tr>}</tbody></table></div></div>
   </section>;
 }
+

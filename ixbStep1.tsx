@@ -1,12 +1,8 @@
+import { api as apiSupabase } from './core';
 import React from 'react';
 import { fmtRp, fmtDate } from './format';
 
-const apiLocal = async (action: string, args: any) => {
-  const res = await fetch('actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, args }) });
-  const j: any = await res.json().catch(() => ({}));
-  if (!res.ok || j.error) throw new Error(String(j.error || 'Gagal memuat data'));
-  return j.data;
-};
+const apiLocal = apiSupabase;
 const fetchAllLocal = async (collection: string) => {
   const out: any[] = []; let cur: any = undefined;
   do { const d: any = await apiLocal('records.list', { collection, limit: 100, cursor: cur }); out.push(...(d?.records || [])); cur = d?.next_cursor; } while (cur);
@@ -143,3 +139,4 @@ export function IxbTandaTangan(props:{tempat:string; akhir:string; penerimaNama:
   const p=props;
   return <div className="card p-4 mt-4"><p className="text-[13px] text-right [overflow-wrap:anywhere]">{String(p.tempat||'').trim()||'______________________'}, {p.akhir?fmtDate(p.akhir):'____ __________ 2026'}</p><div className="grid sm:grid-cols-2 gap-4 mt-4"><div><p className="text-[13px] [overflow-wrap:anywhere]">Pihak Pertama</p><p className="text-[13px] [overflow-wrap:anywhere]">(Nama pihak penerima Bantuan Pemerintah)</p><div className="mt-6 min-h-[56px] grid place-items-center"><span className="text-slate-300">______________________</span></div><p className="text-[13px] font-bold text-center [overflow-wrap:anywhere]">({String(p.penerimaNama||'').trim()||'Nama Lengkap'})</p><p className="text-[12px] text-slate-500 text-center mt-1">Ketua/Mewakili</p></div><div><p className="text-[13px] [overflow-wrap:anywhere]">Pihak Kedua</p><p className="text-[13px] [overflow-wrap:anywhere]">Pengawas Keuangan SPPG {p.sppg}</p><div className="mt-6 min-h-[56px] grid place-items-center"><span className="text-slate-300">______________________</span></div><p className="text-[13px] font-bold text-center [overflow-wrap:anywhere]">({p.pengawasNama||'Nama Lengkap'})</p><p className="text-[12px] text-slate-500 text-center mt-1">Pengawas Keuangan</p></div></div><div className="mt-6 text-center"><p className="text-[13px] [overflow-wrap:anywhere]">Mengetahui,</p><p className="text-[13px] [overflow-wrap:anywhere]">Kepala SPPG {p.sppg}</p><div className="mt-6 min-h-[56px] grid place-items-center"><span className="text-slate-300">______________________</span></div><p className="text-[13px] font-bold [overflow-wrap:anywhere]">({p.kepalaNama||'Nama Lengkap'})</p><p className="text-[12px] text-slate-500 mt-1">Kepala SPPG</p></div></div>;
 }
+

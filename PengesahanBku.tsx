@@ -1,3 +1,4 @@
+import { api as apiSupabase } from './core';
 import React, { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
 import { fmtRp } from './format';
@@ -15,13 +16,8 @@ const fmtTanggalId = (iso: string) => {
   return m ? `${m[3]}/${m[2]}/${m[1]}` : String(iso || '');
 };
 
-// Helper API lokal (kontrak sama dengan App): fetch("actions", ...) POST {action, args}.
-const apiLocal = async (action: string, args: any) => {
-  const res = await fetch('actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, args }) });
-  const j: any = await res.json().catch(() => ({}));
-  if (!res.ok || j.error) throw new Error(String(j.error || 'Gagal memuat data'));
-  return j.data;
-};
+// Helper API lokal: lewat Supabase (core).
+const apiLocal = apiSupabase;
 const fetchAllLocal = async (collection: string) => {
   const out: any[] = []; let cur: any = undefined;
   do { const d: any = await apiLocal('records.list', { collection, limit: 100, cursor: cur }); out.push(...(d?.records || [])); cur = d?.next_cursor; } while (cur);
@@ -105,3 +101,4 @@ export default function PengesahanBku(props: PengesahanBkuProps) {
     </section>
   );
 }
+

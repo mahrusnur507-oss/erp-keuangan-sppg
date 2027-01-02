@@ -1,3 +1,4 @@
+import { api as apiSupabase } from './core';
 import React, { useEffect, useState } from 'react';
 
 export async function ensureRiwayatVersiIxaStep1(fetchAll:any, api:any){
@@ -269,12 +270,7 @@ export function IxaPesertaDidikTableStep5(props:{tanggal:string; pmTotal:number|
 // Baris item: data asli invoice / pembelian bahan baku harian pada tanggal
 // yang dipilih, 1 baris per item, urut seperti data lama. Tanpa data contoh.
 // Baris terakhir memakai total bahan baku harian dari data lama.
-const apiLocalIxaStep3 = async (action:string, args:any)=>{
-  const res=await fetch('actions',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action,args})});
-  const j:any=await res.json().catch(()=>({}));
-  if(!res.ok||j.error) throw new Error(String(j.error||'Gagal memuat data'));
-  return j.data;
-};
+const apiLocalIxaStep3 = apiSupabase;
 const fetchAllLocalIxaStep3 = async (collection:string)=>{
   const out:any[]=[]; let cur:any=undefined;
   do{ const d:any=await apiLocalIxaStep3('records.list',{collection,limit:100,cursor:cur}); out.push(...(d?.records||[])); cur=d?.next_cursor; }while(cur);
@@ -713,3 +709,4 @@ export async function muatRincianOperasionalIxa(fetchAll:any, tanggal:string){
   });
   return out;
 }
+
