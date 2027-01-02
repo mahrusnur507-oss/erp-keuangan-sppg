@@ -1,12 +1,8 @@
+import { api as apiSupabase } from './core';
 // Data Harian PM ASLAP — kolom Jenjang disembunyikan (31/12/2026).
 // Tampilan saja: th/td Jenjang di tabel Data Harian PM disembunyikan khusus ASLAP.
 // Data tersimpan tidak dihapus. Modul kecil agar App.tsx tidak membesar.
-const apiL = async (action: string, args: any) => {
-  const res = await fetch('actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, args }) });
-  const j: any = await res.json().catch(() => ({}));
-  if (!res.ok || j.error) throw new Error(String(j.error || 'Gagal memuat data'));
-  return j.data;
-};
+const apiL = apiSupabase;
 const fetchAllL = async (collection: string) => {
   const out: any[] = []; let cur: any = undefined;
   do { const d: any = await apiL('records.list', { collection, limit: 100, cursor: cur }); out.push(...(d?.records || [])); cur = d?.next_cursor; } while (cur);
