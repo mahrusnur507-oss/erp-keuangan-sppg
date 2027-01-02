@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{
+  --surface:#f1f4f8;
+  --card:#ffffff;
+  --ink:#172033;
+  --muted:#6b778d;
+  --line:#e5e9f0;
+  --primary:#0f6a4a;
+  --primary-2:#0b4f37;
+  --accent:#f2b705;
+  --blue:#2563eb;
+  --red:#dc2626;
+  --teal:#0e8a7a;
+}
+*{box-sizing:border-box}
+html,body,#root{margin:0;min-height:100%;background:var(--surface)}
+html{scroll-behavior:auto}
+body{overflow-anchor:none}
+*{overflow-anchor:none!important}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink)}
+button,input,select,textarea{font:inherit}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.num{font-variant-numeric:tabular-nums}
+.scroll-thin::-webkit-scrollbar{height:8px;width:8px}
+.scroll-thin::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:99px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(15,35,60,.04)}
+.input{width:100%;border:1px solid #d8dee8;background:#fff;border-radius:11px;padding:11px 13px;min-height:44px;line-height:1.5;outline:none;font-size:12px}
+.input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,106,74,.12)}
+.label{font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#46536a;margin-bottom:7px;display:block;line-height:1.45}
+.btn{border-radius:11px;padding:9px 14px;min-height:40px;font-weight:700;font-size:11px;display:inline-flex;align-items:center;gap:6px;justify-content:center;border:1px solid transparent;cursor:pointer;white-space:nowrap;line-height:1.4}
+.btn-p{background:var(--primary);color:#fff}.btn-p:hover{background:var(--primary-2)}
+.btn-w{background:#fff;border-color:#d8dee8;color:#273244}.btn-w:hover{background:#f8fafc}
+.btn-g{background:#eef7f2;color:var(--primary);border-color:#cfe7da}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.badge{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:99px;display:inline-flex;align-items:center;gap:4px}
+.th{font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:#66748b;text-align:left;padding:11px 11px;border-bottom:1px solid var(--line);white-space:nowrap;line-height:1.55}
+.td{padding:11px 11px;border-bottom:1px solid #eef1f6;font-size:11.5px;vertical-align:top;line-height:1.55}
+.td .input,.th .input{min-height:44px}
+.td .btn{margin:3px 0}
+.navbtn{width:100%;display:flex;align-items:center;gap:10px;padding:11px 14px;margin:0 0 4px;border-radius:12px;color:#39445a;font-size:12px;font-weight:600;text-align:left;line-height:1.5;border:0;background:transparent;cursor:pointer;overflow-wrap:anywhere}
+.navbtn:hover{background:#f1f5f9}.navbtn.active{background:#eaf6ef;color:#0b5a3f;box-shadow:inset 0 0 0 1px #cfe7da}
+.navbtn svg{flex:0 0 auto}
+.sidebar-nav{padding:16px 14px 24px !important;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent;overscroll-behavior:contain}
+.sidebar-nav::-webkit-scrollbar{width:6px}
+.sidebar-nav::-webkit-scrollbar-track{background:transparent}
+.sidebar-nav::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:99px}
+.sidebar-group-label{padding:16px 14px 6px;font-size:10.5px;font-weight:800;letter-spacing:.09em;color:#7a869c;text-transform:uppercase;line-height:1.4}
+.sidebar-group-label:first-child{padding-top:2px}
+.sidebar-group-children{display:flex;flex-direction:column}
+.sidebar-group-children .navbtn{margin-left:0}
+@media(max-width:640px){.sidebar-nav{padding:16px 16px 28px !important}.navbtn{padding:12px 14px}}
+.kpi-label{font-size:10.5px;font-weight:700;color:#6b778d;text-transform:uppercase;letter-spacing:.06em;line-height:1.45}
+.doc-paper{background:#fff;border:1px solid #dbe2ec;border-radius:4px;padding:28px;max-width:760px;margin:0 auto;color:#172033}
+@media(max-width:640px){.doc-paper{padding:18px}}
+/* --- Spacing / breathing room (hanya jarak + tulisan sedikit lebih kecil, tanpa ubah bentuk/warna/font/fungsi) --- */
+body{font-size:13px}
+.gap-2{gap:1.1rem !important}
+.gap-3{gap:1.1rem !important}
+.gap-4{gap:1.1rem !important}
+.p-3{padding:1.35rem !important}
+.p-4{padding:1.35rem !important}
+.p-5{padding:1.35rem !important}
+.mt-4{margin-top:1.35rem !important}
+.mb-4{margin-bottom:1.35rem !important}
+.card .grid{gap:1.1rem}
+.grid{gap:1.1rem}
+.space-y-2>*+*{margin-top:.65rem !important}
+.space-y-3>*+*{margin-top:.85rem !important}
+.space-y-4>*+*{margin-top:1rem !important}
+select.input{padding:11px 13px}
+textarea.input{min-height:88px}
+.input::placeholder{line-height:1.5}
+.label+.input,.label+select.input,.label+textarea.input{margin-top:1px}
+.input+.input,select.input+select.input{margin-top:.35rem}
+table{border-collapse:collapse}
+thead th{line-height:1.55}
+tbody td{line-height:1.55}
+@media(max-width:640px){.p-3,.p-4,.p-5{padding:1.1rem !important}.grid{gap:.95rem}.input{min-height:44px;font-size:12px}}
