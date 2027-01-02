@@ -6098,7 +6098,7 @@ function AppInner(){
     return null;
   };
   const testSupabaseConnection = async ()=>{
-    const url=(settings.supabaseUrl||'').trim(); const key=(settings.supabaseKey||'').trim();
+    const url=(settings.supabaseUrl || (import.meta as any).env?.VITE_SUPABASE_URL || '').trim(); const key=(settings.supabaseKey || (import.meta as any).env?.VITE_SUPABASE_ANON_KEY || '').trim();
     setSupabaseTesting(true); setSupabaseForceSaved(false); setSupabaseDetail(''); setSupabaseRaw('');
     const keyPrefix = key.startsWith('sb_publishable_') ? 'sb_publishable_' : key.startsWith('eyJ') ? 'eyJ' : (key ? key.slice(0,10) : '-');
     let urlOk=false; try{ const parsed=new URL(url); urlOk=parsed.protocol==='https:' && /\.supabase\.co$/i.test(parsed.hostname); }catch{ urlOk=false; }
