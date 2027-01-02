@@ -1,95 +1,150 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from "react";
+import { supabase, isSupabaseConfigured, cekKoneksiSupabase } from "./supabaseClient";
 
-// Koneksi Supabase — menu sederhana khusus Kepala SPPG (29/12/2026).
-// Hanya tampilan + simpan/tes koneksi. Tidak mengubah menu, rumus,
-// layout, warna, font, atau data lain. Nilai tersimpan dibaca dari
-// settings yang sama dengan Pengaturan, jadi tidak dihapus.
-
-const apiLocal = async (action: string, args: any) => {
-  const res = await fetch('actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, args }) });
-  const j: any = await res.json().catch(() => ({}));
-  if (!res.ok || j.error) throw new Error(String(j.error || 'Gagal memuat data'));
-  return j.data;
+type Profil = {
+  id?: string;
+  nama_sppg: string;
+  yayasan: string;
+  alamat: string;
+  kecamatan: string;
+  kabupaten: string;
+  provinsi: string;
+  kepala_sppg: string;
+  pengawas_gizi: string;
+  pengawas_keuangan: string;
+  bendahara: string;
+  no_rekening: string;
+  nama_bank: string;
+  npwp: string;
 };
-const fetchAllLocal = async (collection: string) => {
-  const out: any[] = []; let cur: any = undefined;
-  do { const d: any = await apiLocal('records.list', { collection, limit: 100, cursor: cur }); out.push(...(d?.records || [])); cur = d?.next_cursor; } while (cur);
-  return out;
+
+const kosong: Profil = {
+  nama_sppg: "",
+  yayasan: "",
+  alamat: "",
+  kecamatan: "",
+  kabupaten: "",
+  provinsi: "",
+  kepala_sppg: "",
+  pengawas_gizi: "",
+  pengawas_keuangan: "",
+  bendahara: "",
+  no_rekening: "",
+  nama_bank: "",
+  npwp: "",
 };
 
-export const ensureRiwayatVersiKoneksiSupabase = async (fetchAll: any = fetchAllLocal, api: any = apiLocal) => {
-  try {
-    const targetTanggal = '29/12/2026';
-    const targetVersi = 'Memperbaiki tampilan menu Koneksi Supabase agar kelihatan di sidebar';
-    const targetPerubahan = 'Memperbaiki tampilan menu Koneksi Supabase agar kelihatan di sidebar';
-    const targetPeminta = 'Kepala SPPG';
-    const candidates = ['sppg_riwayat_versi', 'sppg_riwayat', 'riwayat_versi'];
-    for (const coll of candidates) {
-      try {
-        const existing = await fetchAll(coll).catch(() => [] as any[]);
-        const dup = (existing || []).some((r: any) => { const v = r.value || {}; const t = String(v.tanggal || v.tanggalVersi || ''); return (t === '29/12/2026' || t === '2026-12-29' || t.slice(0, 10) === '2026-12-29') && String(v.versi || v.namaVersi || '') === targetVersi; });
-        if (dup) return;
-        if (existing.length > 0) {
-          try { await api('records.create', { collection: coll, value: { tanggal: targetTanggal, versi: targetVersi, perubahan: targetPerubahan, peminta: targetPeminta }, idempotency_key: 'riwayat-versi-perbaiki-koneksi-supabase-sidebar-2026-12-29' }); return; } catch (e: any) { if (String(e?.message || '').includes('idempotency key reused')) return; }
-        }
-      } catch {}
+export function KoneksiSupabase() {
+  const [status, setStatus] = useState("Mengecek koneksi...");
+  const [terhubung, setTerhubung] = useState(false);
+  const [profil, setProfil] = useState<Profil>(kosong);
+  const [menyimpan, setMenyimpan] = useState(false);
+  const [pesan, setPesan] = useState("");
+
+  useEffect(() => {
+    (async () => {
+      if (!isSupabaseConfigured || !supabase) {
+        setStatus("Belum Disambung");
+        setPesan("VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY belum terbaca. Cek Variables di Cloudflare, lalu deploy ulang.");
+        return;
+      }
+      const hasil = await cekKoneksiSupabase();
+      setTerhubung(hasil.ok);
+      setStatus(hasil.ok ? "Terhubung ke Supabase" : "Belum Disambung");
+      if (!hasil.ok) {
+        setPesan(hasil.pesan);
+        return;
+      }
+      const { data, error } = await supabase
+        .from("profil_sppg")
+        .select("*")
+        .order("created_at", { ascending: true })
+        .limit(1)
+        .maybeSingle();
+      if (error) {
+        setPesan(error.message);
+        return;
+      }
+      if (data) {
+        setProfil({ ...kosong, ...data });
+        localStorage.setItem("sppg_id", data.id);
+        localStorage.setItem("profil_sppg", JSON.stringify(data));
+      }
+    })();
+  }, []);
+
+  async function simpan() {
+    if (!supabase) return;
+    if (!profil.nama_sppg.trim()) {
+      setPesan("Nama SPPG wajib diisi");
+      return;
     }
-    try { await api('records.create', { collection: 'sppg_riwayat_versi', value: { tanggal: targetTanggal, versi: targetVersi, perubahan: targetPerubahan, peminta: targetPeminta }, idempotency_key: 'riwayat-versi-perbaiki-koneksi-supabase-sidebar-2026-12-29' }); } catch {}
-  } catch {}
-  // Riwayat Versi 29/12/2026: perbaiki klik menu Koneksi Supabase agar
-  // menampilkan halamannya sendiri (idempotent, data lama tidak dihapus).
-  try {
-    const targetTanggal2 = '29/12/2026';
-    const targetVersi2 = 'Memperbaiki klik menu Koneksi Supabase agar menampilkan halamannya sendiri';
-    const targetPerubahan2 = 'Memperbaiki klik menu Koneksi Supabase agar menampilkan halamannya sendiri';
-    const targetPeminta2 = 'Kepala SPPG';
-    const candidates2 = ['sppg_riwayat_versi', 'sppg_riwayat', 'riwayat_versi'];
-    for (const coll of candidates2) {
-      try {
-        const existing = await fetchAll(coll).catch(() => [] as any[]);
-        const dup = (existing || []).some((r: any) => { const v = r.value || {}; const t = String(v.tanggal || v.tanggalVersi || ''); return (t === '29/12/2026' || t === '2026-12-29' || t.slice(0, 10) === '2026-12-29') && String(v.versi || v.namaVersi || '') === targetVersi2; });
-        if (dup) return;
-        if (existing.length > 0) {
-          try { await api('records.create', { collection: coll, value: { tanggal: targetTanggal2, versi: targetVersi2, perubahan: targetPerubahan2, peminta: targetPeminta2 }, idempotency_key: 'riwayat-versi-perbaiki-klik-koneksi-supabase-2026-12-29' }); return; } catch (e: any) { if (String(e?.message || '').includes('idempotency key reused')) return; }
-        }
-      } catch {}
+    setMenyimpan(true);
+    setPesan("");
+    try {
+      const isi = { ...profil, updated_at: new Date().toISOString() };
+      let hasil;
+      if (profil.id) {
+        hasil = await supabase.from("profil_sppg").update(isi).eq("id", profil.id).select().single();
+      } else {
+        const { id, ...baru } = isi;
+        hasil = await supabase.from("profil_sppg").insert(baru).select().single();
+      }
+      if (hasil.error) throw hasil.error;
+      setProfil({ ...kosong, ...hasil.data });
+      localStorage.setItem("sppg_id", hasil.data.id);
+      localStorage.setItem("profil_sppg", JSON.stringify(hasil.data));
+      setPesan("Profil SPPG tersimpan permanen di Supabase");
+    } catch (e: any) {
+      setPesan("Gagal simpan: " + (e?.message ?? String(e)));
+    } finally {
+      setMenyimpan(false);
     }
-    try { await api('records.create', { collection: 'sppg_riwayat_versi', value: { tanggal: targetTanggal2, versi: targetVersi2, perubahan: targetPerubahan2, peminta: targetPeminta2 }, idempotency_key: 'riwayat-versi-perbaiki-klik-koneksi-supabase-2026-12-29' }); } catch {}
-  } catch {}
-};
+  }
 
-export default function KoneksiSupabasePage({ settings, setSettings, onSave, onTest, supabaseStatus, supabaseTesting, supabaseMsg }: any) {
-  const [lihatKey, setLihatKey] = useState(false);
-  const statusRaw = String(supabaseStatus || '');
-  const statusTampil = statusRaw.includes('Terhubung') ? 'Terhubung' : (statusRaw === 'Gagal' || statusRaw.includes('Gagal') || statusRaw.includes('Tidak terhubung') ? 'Tidak terhubung' : 'Belum dicek');
+  const field = (label: string, kunci: keyof Profil) => (
+    <label className="block">
+      <span className="text-sm font-medium text-slate-700">{label}</span>
+      <input
+        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+        value={(profil[kunci] as string) ?? ""}
+        onChange={(e) => setProfil({ ...profil, [kunci]: e.target.value })}
+      />
+    </label>
+  );
+
   return (
-    <section>
-      <h2 className="text-xl font-extrabold [overflow-wrap:anywhere]">Koneksi Supabase</h2>
-      <div className="card p-4 mt-4">
-        <div className="flex flex-wrap justify-between gap-2 items-center">
-          <h3 className="font-extrabold text-[14px]">Koneksi Supabase</h3>
-          <span className="badge" style={{ background: statusTampil === 'Terhubung' ? '#e6f4ec' : statusTampil === 'Tidak terhubung' ? '#fdecec' : '#fef3c7', color: statusTampil === 'Terhubung' ? '#0f6a4a' : statusTampil === 'Tidak terhubung' ? '#dc2626' : '#b45309' }}>Status: {statusTampil}</span>
-        </div>
-        <p className="text-[12px] text-slate-500 mt-2 [overflow-wrap:anywhere]">Nilai yang sudah tersimpan tetap tampil di field di bawah dan tidak dihapus.</p>
-        <div className="grid sm:grid-cols-2 gap-4 mt-4">
-          <div>
-            <label className="label" htmlFor="koneksi-supabase-url">Supabase Project URL</label>
-            <input id="koneksi-supabase-url" className="input" placeholder="https://xxxx.supabase.co" value={settings?.supabaseUrl || ''} onChange={(e) => setSettings({ ...settings, supabaseUrl: e.target.value })} />
-          </div>
-          <div>
-            <label className="label" htmlFor="koneksi-supabase-key">Anon / Publishable Key</label>
-            <div className="flex gap-2">
-              <input id="koneksi-supabase-key" type={lihatKey ? 'text' : 'password'} className="input" placeholder="Anon / Publishable Key" value={settings?.supabaseKey || ''} onChange={(e) => setSettings({ ...settings, supabaseKey: e.target.value })} />
-              <button type="button" className="btn btn-w shrink-0" onClick={() => setLihatKey((v) => !v)}>{lihatKey ? 'Sembunyikan' : 'Lihat'}</button>
-            </div>
-          </div>
-        </div>
-        {supabaseMsg && <p className="text-[13px] text-slate-600 mt-3 [overflow-wrap:anywhere]">{String(supabaseMsg)}</p>}
-        <div className="flex flex-wrap gap-2 mt-4">
-          <button type="button" className="btn btn-p" onClick={onSave}>Simpan Koneksi</button>
-          <button type="button" className="btn btn-w" disabled={!!supabaseTesting} onClick={onTest}>{supabaseTesting ? 'Mengetes…' : 'Tes Koneksi'}</button>
-        </div>
+    <div className="space-y-4">
+      <div className={`rounded-xl border px-4 py-3 ${terhubung ? "border-emerald-300 bg-emerald-50" : "border-red-300 bg-red-50"}`}>
+        <div className="font-semibold">{terhubung ? "🟢" : "🔴"} {status}</div>
+        {pesan && <div className="mt-1 text-sm text-slate-700">{pesan}</div>}
       </div>
-    </section>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {field("Nama SPPG", "nama_sppg")}
+        {field("Yayasan", "yayasan")}
+        {field("Alamat", "alamat")}
+        {field("Kecamatan", "kecamatan")}
+        {field("Kabupaten/Kota", "kabupaten")}
+        {field("Provinsi", "provinsi")}
+        {field("Kepala SPPG", "kepala_sppg")}
+        {field("Pengawas Gizi", "pengawas_gizi")}
+        {field("Pengawas Keuangan", "pengawas_keuangan")}
+        {field("Bendahara", "bendahara")}
+        {field("Nama Bank", "nama_bank")}
+        {field("No. Rekening", "no_rekening")}
+        {field("NPWP", "npwp")}
+      </div>
+
+      <button
+        onClick={simpan}
+        disabled={!terhubung || menyimpan}
+        className="rounded-lg bg-emerald-600 px-5 py-2 font-semibold text-white disabled:opacity-50"
+      >
+        {menyimpan ? "Menyimpan..." : "Simpan Profil SPPG"}
+      </button>
+    </div>
   );
 }
+
+export default KoneksiSupabase;
