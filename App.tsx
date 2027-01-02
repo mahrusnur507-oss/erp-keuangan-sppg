@@ -9501,8 +9501,8 @@ function AppInner(){
   const saldoVARekon = 374488500 + (pemasukanAktual||0) - (pengeluaranAktual||0) - ((danaMasukAll||[]).some((r:any)=>String(r.value?.no||r.value?.noBukti||'').trim().toUpperCase().startsWith('SALDO-AWAL'))?374488500:0);
   // Status Supabase di header — pakai konfigurasi yang sama (settings.supabaseUrl/Key dari sppg_settings)
   // dan cara cek yang sama dengan tombol Tes Koneksi (testSupabaseConnection). Bukan pajangan.
-  const supaUrlPill = String((settings as any).supabaseUrl||'').trim();
-  const supaKeyPill = String((settings as any).supabaseKey||'').trim();
+  const supaUrlPill = String((settings as any).supabaseUrl || (import.meta as any).env?.VITE_SUPABASE_URL || '').trim();
+const supaKeyPill = String((settings as any).supabaseKey || (import.meta as any).env?.VITE_SUPABASE_ANON_KEY || '').trim();
   const supaBelumPill = !supaUrlPill && !supaKeyPill;
   const supaTerhubungPill = !supaBelumPill && supabaseStatus.startsWith('Terhubung');
   const supaGagalPill = !supaBelumPill && supabaseStatus==='Gagal';
