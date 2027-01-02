@@ -243,7 +243,7 @@ export default function BukuBantuDanaOperasional() {
     (async () => {
       setLoading(true); setError('');
       try {
-        const [st, ops, pic, kader, reimb, inv, bhp, ttd, gajiRel, ins401, insUmum] = await Promise.all([
+        const [st, ops, pic, kader, reimb, inv, bhp, ttd, gajiRel, ins401, insUmum, gajiPengawas] = await Promise.all([
           fetchAllLocal('sppg_settings').catch(() => [] as any[]),
           fetchAllLocal('sppg_ops').catch(() => [] as any[]),
           fetchAllLocal('sppg_pic_sekolah').catch(() => [] as any[]),
@@ -255,6 +255,7 @@ export default function BukuBantuDanaOperasional() {
           fetchAllLocal('sppg_gaji_relawan').catch(() => [] as any[]),
           fetchAllLocal('sppg_insentif_401').catch(() => [] as any[]),
           fetchAllLocal('sppg_insentif').catch(() => [] as any[]),
+          fetchAllLocal('sppg_gaji_ak_ag').catch(() => [] as any[]),
         ]);
         if (!aktif) return;
         if (aktif) setTtdList(ttd || []);
@@ -399,13 +400,62 @@ export default function BukuBantuDanaOperasional() {
           if (String(v.kategori || '').trim().toLowerCase() === 'bahan baku') return;
           pushTx(v, String(v.itemManual || v.item || 'Reimbursement Operasional'));
         });
-        // BHP masuk Biaya Operasional semua (yang sudah lunas/terbayar)
-        (bhp || []).forEach((rec: any) => { pushTx(rec.value || {}, 'BHP'); });
-        // Invoice bahan baku hanya yang survey biaya (Operasional)
+        // BHP masuk Biaya Operasional semua (yang sudah lunas/terbayar).
+        // Per item dan TIDAK kena dedup nomor bukti, supaya BHP air minum
+        // yang nomor buktinya sama dengan transaksi lain tetap masuk.
+        const sudahAdaBaris = (tanggal: string, uraian: string, total: number) => out.some((r: any) => r.tanggal === tanggal && String(r.uraian || '').trim().toLowerCase() === uraian.trim().toLowerCase() && Math.abs((Number(r.total) || 0) - total) < 1);
+        (bhp || []).forEach((rec: any) => {
+          const v = rec.value || {};
+          if (isDibatalkan(v) || !isLunas(v)) return;
+          const tanggal = tanggalTransaksiOf(v); if (!tanggal) return;
+          const noBukti = String(v.noBukti || v.nomorBukti || v.no || '-').trim() || '-';
+          const items = itemsOf(v);
+          if (items.length) {
+            items.forEach((it: any) => {
+              const uraian = String(it?.nama || it?.namaBarang || it?.item || it?.uraian || 'BHP').trim() || 'BHP';
+              const jumlah = numOf(it?.qty ?? it?.jumlah ?? it?.banyaknya) || 1;
+              const harga = numOf(it?.harga ?? it?.hargaSatuan);
+              const total = numOf(it?.subtotal ?? it?.total) || jumlah * harga;
+              if (!(total > 0) || sudahAdaBaris(tanggal, uraian, total)) return;
+              out.push({ tanggal, noBukti, uraian, jumlah, satuan: String(it?.satuan || '-'), harga: harga || total / jumlah, total, keterangan: 'BHP - Biaya Operasional' });
+            });
+          } else {
+            const total = totalOf(v); const uraian = String(v.item || v.uraian || v.keterangan || 'BHP').trim() || 'BHP';
+            if (total > 0 && !sudahAdaBaris(tanggal, uraian, total)) out.push({ tanggal, noBukti, uraian, jumlah: 1, satuan: '-', harga: total, total, keterangan: 'BHP - Biaya Operasional' });
+          }
+          const admBhp = numOf(v.biayaAdmin ?? v.biaya_admin ?? v.adminBank);
+          if (admBhp > 0 && !sudahAdaBaris(tanggal, 'Biaya Admin Bank - BHP', admBhp)) out.push({ tanggal, noBukti: noBukti + ' / ADM', uraian: 'Biaya Admin Bank - BHP', jumlah: 1, satuan: '-', harga: admBhp, total: admBhp, keterangan: 'Operasional - Biaya Admin Bank' });
+        });
+        // Invoice: survey biaya masuk semua; invoice lain hanya item
+        // BHP / air minum / galon yang masuk Biaya Operasional.
         (inv || []).forEach((rec: any) => {
           const v = rec.value || {};
-          if (!isSurveyBiaya(v)) return;
-          pushTx(v, 'Biaya Survey Pasar');
+          if (isSurveyBiaya(v)) { pushTx(v, 'Biaya Survey Pasar'); return; }
+          if (isDibatalkan(v) || !isLunas(v)) return;
+          const tanggal = tanggalTransaksiOf(v); if (!tanggal) return;
+          const noBukti = String(v.noBukti || v.nomorBukti || v.no || v.noFaktur || '-').trim() || '-';
+          itemsOf(v).forEach((it: any) => {
+            const teks = [it?.kategori, it?.jenis, it?.nama, it?.namaBarang, it?.item, it?.uraian].map((s: any) => String(s || '')).join(' ').toLowerCase();
+            if (!(/\bbhp\b|bahan habis pakai|air minum|air mineral|galon|air kemasan/.test(teks))) return;
+            const uraian = String(it?.nama || it?.namaBarang || it?.item || it?.uraian || 'BHP').trim() || 'BHP';
+            const jumlah = numOf(it?.qty ?? it?.jumlah ?? it?.banyaknya) || 1;
+            const harga = numOf(it?.harga ?? it?.hargaSatuan);
+            const total = numOf(it?.subtotal ?? it?.total) || jumlah * harga;
+            if (!(total > 0) || sudahAdaBaris(tanggal, uraian, total)) return;
+            out.push({ tanggal, noBukti, uraian, jumlah, satuan: String(it?.satuan || '-'), harga: harga || total / jumlah, total, keterangan: 'BHP - Biaya Operasional' });
+          });
+        });
+        // Biaya Admin Gaji Pengawas AK/AG masuk Biaya Operasional
+        // (gaji pokoknya tetap di luar pagu operasional).
+        (gajiPengawas || []).forEach((rec: any) => {
+          const v = rec.value || {};
+          if (isDibatalkan(v) || String(v.status || '') !== 'Lunas') return;
+          const adm = numOf(v.biayaAdmin ?? v.biaya_admin ?? v.adminBank);
+          if (!(adm > 0)) return;
+          const tanggal = tanggalTransaksiOf(v); if (!tanggal) return;
+          const uraian = 'Biaya Admin Bank - Gaji Pengawas ' + String(v.nama || '-');
+          if (sudahAdaBaris(tanggal, uraian, adm)) return;
+          out.push({ tanggal, noBukti: (String(v.noBukti || v.no || '-').trim() || '-') + ' / ADM', uraian, jumlah: 1, satuan: '-', harga: adm, total: adm, keterangan: 'Operasional - Biaya Admin Bank' });
         });
 
         if (aktif) setRows(out);

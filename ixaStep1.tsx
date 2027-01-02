@@ -483,7 +483,7 @@ export function IxaBiayaOperasional(props:{tanggal:string; totalOperasional:numb
     (async()=>{
       setLoading(true);
       try{
-        const [ops,reimb,gaji,pic,kader,ins401,ins63551,insMitra,insUmum,bhpIxa]=await Promise.all([
+        const [ops,reimb,gaji,pic,kader,ins401,ins63551,insMitra,insUmum,bhpIxa,gajiPengawasIxa]=await Promise.all([
           fetchAllLocalIxaStep3('sppg_ops').then((r:any)=>expandBiayaAdminOpsIxa(r||[])).catch(()=>[] as any[]),
           fetchAllLocalIxaStep3('sppg_reimb').catch(()=>[] as any[]),
           fetchAllLocalIxaStep3('sppg_gaji_relawan').catch(()=>[] as any[]),
@@ -492,7 +492,7 @@ export function IxaBiayaOperasional(props:{tanggal:string; totalOperasional:numb
           fetchAllLocalIxaStep3('sppg_insentif_401').catch(()=>[] as any[]),
           fetchAllLocalIxaStep3('sppg_insentif_63551').catch(()=>[] as any[]),
           fetchAllLocalIxaStep3('sppg_insentif_mitra').catch(()=>[] as any[]),
-          fetchAllLocalIxaStep3('sppg_insentif').catch(()=>[] as any[]), fetchAllLocalIxaStep3('sppg_bhp').catch(()=>[] as any[]),
+          fetchAllLocalIxaStep3('sppg_insentif').catch(()=>[] as any[]), fetchAllLocalIxaStep3('sppg_bhp').catch(()=>[] as any[]), fetchAllLocalIxaStep3('sppg_gaji_ak_ag').catch(()=>[] as any[]),
         ]);
         if(!aktif) return;
         const agg=new Map<string,{total:number;ket:Set<string>}>();
@@ -515,8 +515,12 @@ export function IxaBiayaOperasional(props:{tanggal:string; totalOperasional:numb
           const v=rec.value||{};
           if(!isPaidIxaStep4(v)) return;
           if(isoOfIxaStep3(v?.tanggal||v?.tanggalTerima||v?.tanggalBayar||v?.tanggalPembayaran)!==props.tanggal) return;
-          tambah(klasifikasiIxaStep4('ops','',teksGabungIxaStep4(v)+' bhp'),numOfIxaStep3(v?.total??v?.nominal??v?.jumlah),ketOf(v));
+          const itemsBhp=Array.isArray(v.items)?v.items:[];
+          if(itemsBhp.length){ itemsBhp.forEach((it:any)=>{ const tot=numOfIxaStep3(it?.subtotal??it?.total)||(numOfIxaStep3(it?.qty??it?.jumlah)*numOfIxaStep3(it?.harga??it?.hargaSatuan)); tambah(klasifikasiIxaStep4('ops','',[it?.kategori,it?.nama,it?.namaBarang,it?.item,it?.uraian].map((s:any)=>String(s||'')).join(' ').toLowerCase()+' bhp'),tot,ketOf(v)); }); }
+          else tambah(klasifikasiIxaStep4('ops','',teksGabungIxaStep4(v)+' bhp'),numOfIxaStep3(v?.total??v?.nominal??v?.jumlah),ketOf(v));
+          const admBhp=numOfIxaStep3(v?.biayaAdmin??v?.biaya_admin??v?.adminBank); if(admBhp>0) tambah('Biaya Admin Bank',admBhp,ketOf(v));
         });
+        (gajiPengawasIxa||[]).forEach((rec:any)=>{ const v=rec.value||{}; if(String(v.status||'')!=='Lunas') return; if(isoOfIxaStep3(v?.tanggalBayar||v?.tanggalPembayaran||v?.tanggal)!==props.tanggal) return; const adm=numOfIxaStep3(v?.biayaAdmin??v?.biaya_admin??v?.adminBank); if(adm>0) tambah('Biaya Admin Bank',adm,'Gaji Pengawas '+String(v.nama||'-')); });
         (reimb||[]).forEach((rec:any)=>{
           const v=rec.value||{};
           if(isUnpaidIxaStep3(v)) return;
@@ -652,7 +656,7 @@ export async function muatRincianBahanBakuIxa(fetchAll:any, tanggal:string){
 }
 export async function muatRincianOperasionalIxa(fetchAll:any, tanggal:string){
   const ambil=fetchAll||fetchAllLocalIxaStep3;
-  const [ops,reimb,gaji,pic,kader,ins401,ins63551,insMitra,insUmum,bhpIxa]=await Promise.all([
+  const [ops,reimb,gaji,pic,kader,ins401,ins63551,insMitra,insUmum,bhpIxa,gajiPengawasIxa]=await Promise.all([
     ambil('sppg_ops').then((r:any)=>expandBiayaAdminOpsIxa(r||[])).catch(()=>[] as any[]),
     ambil('sppg_reimb').catch(()=>[] as any[]),
     ambil('sppg_gaji_relawan').catch(()=>[] as any[]),
@@ -661,7 +665,7 @@ export async function muatRincianOperasionalIxa(fetchAll:any, tanggal:string){
     ambil('sppg_insentif_401').catch(()=>[] as any[]),
     ambil('sppg_insentif_63551').catch(()=>[] as any[]),
     ambil('sppg_insentif_mitra').catch(()=>[] as any[]),
-    ambil('sppg_insentif').catch(()=>[] as any[]), ambil('sppg_bhp').catch(()=>[] as any[]),
+    ambil('sppg_insentif').catch(()=>[] as any[]), ambil('sppg_bhp').catch(()=>[] as any[]), ambil('sppg_gaji_ak_ag').catch(()=>[] as any[]),
   ]);
   const out:any[]=[];
   const pushTx=(tanggalTx:string,noBukti:string,uraian:string,kategori:string,jumlah:number,keterangan:string)=>{
@@ -684,6 +688,7 @@ export async function muatRincianOperasionalIxa(fetchAll:any, tanggal:string){
     if(itemsBhp.length){ itemsBhp.forEach((it:any)=>{ pushTx(tgl,String(v.noBukti||v.no||'-'),String(it?.nama||it?.item||'BHP'),klasifikasiIxaStep4('ops','',teksGabungIxaStep4(v)+' bhp '+String(it?.nama||'')),numOfIxaStep3(it?.subtotal??it?.total)||(numOfIxaStep3(it?.qty??it?.jumlah)*numOfIxaStep3(it?.harga??it?.hargaSatuan)),ketOf(v)); }); }
     else pushTx(tgl,String(v.noBukti||v.no||'-'),String(v.item||v.uraian||'BHP'),klasifikasiIxaStep4('ops','',teksGabungIxaStep4(v)+' bhp'),numOfIxaStep3(v?.total??v?.nominal??v?.jumlah),ketOf(v));
   });
+  (gajiPengawasIxa||[]).forEach((rec:any)=>{ const v=rec.value||{}; if(String(v.status||'')!=='Lunas') return; const adm=numOfIxaStep3(v?.biayaAdmin??v?.biaya_admin??v?.adminBank); if(adm>0) pushTx(isoOfIxaStep3(v?.tanggalBayar||v?.tanggalPembayaran||v?.tanggal),String(v.noBukti||v.no||'-')+' / ADM','Biaya Admin Bank — Gaji Pengawas '+String(v.nama||'-'),'Biaya Admin Bank',adm,ketOf(v)); });
   (reimb||[]).forEach((rec:any)=>{
     const v=rec.value||{};
     if(isUnpaidIxaStep3(v)) return;
