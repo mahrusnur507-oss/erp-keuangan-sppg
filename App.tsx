@@ -1,3 +1,4 @@
+import { api as apiSupabase } from './core';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import "./patenScroll";
 import { ensureRiwayatVersiPecahModul, ensureRiwayatVersiAcuanSpsTerbaru, ensureRiwayatVersiDataHarianPm, ensureRiwayatVersiGabungPmDitetapkan } from "./riwayatPecahModul";
@@ -1206,7 +1207,7 @@ function JurnalLapkeuSummary(){
     </div>
   </div>;
 }
-async function api(action:string, args:any){ const r=await fetch("actions",{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action,args})}); const j=await r.json(); if(!r.ok||j.error) throw new Error(j.error||('Gagal '+action)); return j.data; }
+const api = apiSupabase;
 async function fetchAll(collection:string): Promise<AnyRec[]>{
   const all: AnyRec[] = [];
   let cursor: string | null | undefined = undefined;
