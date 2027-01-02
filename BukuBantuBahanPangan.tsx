@@ -1,3 +1,4 @@
+import { api as apiSupabase } from './core';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Download } from 'lucide-react';
 import { fmtRp } from './format';
@@ -15,12 +16,7 @@ import { unduhPdfBukuBantuBahanPangan, ensureRiwayatVersiExtractPdfBukuBantuBaha
 // 1 Invoice hanya dihitung 1 kali lewat 1 BAST / 1 PO.
 // Operasional, Insentif, Gaji, dan Mutasi Bank tidak dibaca.
 
-const apiLocal = async (action: string, args: any) => {
-  const res = await fetch('actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, args }) });
-  const j: any = await res.json().catch(() => ({}));
-  if (!res.ok || j.error) throw new Error(String(j.error || 'Gagal memuat data'));
-  return j.data;
-};
+const apiLocal = apiSupabase;
 const fetchAllLocal = async (collection: string) => {
   const out: any[] = []; let cur: any = undefined;
   do { const d: any = await apiLocal('records.list', { collection, limit: 100, cursor: cur }); out.push(...(d?.records || [])); cur = d?.next_cursor; } while (cur);
