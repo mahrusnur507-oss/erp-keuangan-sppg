@@ -1,0 +1,1954 @@
+[
+ {
+  "pi": "PI.2026.12.00002",
+  "tanggal": "06/12/2026",
+  "supplier": "Jamiatun ( Pak RT )",
+  "total": 478000,
+  "items": [
+   {
+    "nama": "Garam daun",
+    "qty": 1.0,
+    "satuan": "ball",
+    "harga": 95000,
+    "subtotal": 95000.0
+   },
+   {
+    "nama": "Saos Tomat",
+    "qty": 6.0,
+    "satuan": "kg",
+    "harga": 16500,
+    "subtotal": 99000.0
+   },
+   {
+    "nama": "Saos Sambal",
+    "qty": 6.0,
+    "satuan": "kg",
+    "harga": 16500,
+    "subtotal": 99000.0
+   },
+   {
+    "nama": "Kecap Manis",
+    "qty": 1.0,
+    "satuan": "jerigen",
+    "harga": 185000,
+    "subtotal": 185000.0
+   }
+  ],
+  "calc": 478000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00004",
+  "tanggal": "06/12/2026",
+  "supplier": "Nurul Alfarizi Mahatir",
+  "total": 2355000,
+  "items": [
+   {
+    "nama": "Daun Jeruk",
+    "qty": 1.0,
+    "satuan": "ikat",
+    "harga": 43000,
+    "subtotal": 43000.0
+   },
+   {
+    "nama": "Daun Salam",
+    "qty": 1.0,
+    "satuan": "ikat",
+    "harga": 18000,
+    "subtotal": 18000.0
+   },
+   {
+    "nama": "Kubis/Gobes",
+    "qty": 59.0,
+    "satuan": "kg",
+    "harga": 17000,
+    "subtotal": 1003000.0
+   },
+   {
+    "nama": "Jahe",
+    "qty": 1.0,
+    "satuan": "kg",
+    "harga": 24000,
+    "subtotal": 24000.0
+   },
+   {
+    "nama": "Kacang Panjang",
+    "qty": 49.0,
+    "satuan": "kg",
+    "harga": 19000,
+    "subtotal": 931000.0
+   },
+   {
+    "nama": "Kunyit",
+    "qty": 2.0,
+    "satuan": "kg",
+    "harga": 18000,
+    "subtotal": 36000.0
+   },
+   {
+    "nama": "Lengkuas",
+    "qty": 2.0,
+    "satuan": "kg",
+    "harga": 12000,
+    "subtotal": 24000.0
+   },
+   {
+    "nama": "Cabe Merah/Lombok Besar",
+    "qty": 5.0,
+    "satuan": "kg",
+    "harga": 45000,
+    "subtotal": 225000.0
+   },
+   {
+    "nama": "Tomat",
+    "qty": 3.0,
+    "satuan": "kg",
+    "harga": 17000,
+    "subtotal": 51000.0
+   }
+  ],
+  "calc": 2355000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00005",
+  "tanggal": "06/12/2026",
+  "supplier": "Pak Alex",
+  "total": 6721000,
+  "items": [
+   {
+    "nama": "Kelengkeng",
+    "qty": 143.0,
+    "satuan": "kg",
+    "harga": 47000,
+    "subtotal": 6721000.0
+   }
+  ],
+  "calc": 6721000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00006",
+  "tanggal": "06/12/2026",
+  "supplier": "Toko Sumber Berkat",
+  "total": 308000,
+  "items": [
+   {
+    "nama": "Gula Pasir",
+    "qty": 2.0,
+    "satuan": "kg",
+    "harga": 19000,
+    "subtotal": 38000.0
+   },
+   {
+    "nama": "Minyak goreng kemasan 2 liter",
+    "qty": 6.0,
+    "satuan": "kemasan",
+    "harga": 45000,
+    "subtotal": 270000.0
+   }
+  ],
+  "calc": 308000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00007",
+  "tanggal": "06/12/2026",
+  "supplier": "Pak Dery - UD Kapareksa",
+  "total": 2762000,
+  "items": [
+   {
+    "nama": "Beras Premium",
+    "qty": 150.0,
+    "satuan": "kg",
+    "harga": 15400,
+    "subtotal": 2310000.0
+   },
+   {
+    "nama": "Kemiri",
+    "qty": 2.0,
+    "satuan": "kg",
+    "harga": 50000,
+    "subtotal": 100000.0
+   },
+   {
+    "nama": "Ketumbar utuh",
+    "qty": 3.0,
+    "satuan": "pcs",
+    "harga": 39500,
+    "subtotal": 118500.0
+   },
+   {
+    "nama": "Lada Putih Bubuk",
+    "qty": 2.0,
+    "satuan": "pcs",
+    "harga": 116750,
+    "subtotal": 233500.0
+   }
+  ],
+  "calc": 2762000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00008",
+  "tanggal": "06/12/2026",
+  "supplier": "Toko Sari Makmur",
+  "total": 1280000,
+  "items": [
+   {
+    "nama": "Bawang Merah Kupas",
+    "qty": 7.0,
+    "satuan": "kg",
+    "harga": 35000,
+    "subtotal": 245000.0
+   },
+   {
+    "nama": "Bawang Putih Kupas",
+    "qty": 11.0,
+    "satuan": "kg",
+    "harga": 35000,
+    "subtotal": 385000.0
+   },
+   {
+    "nama": "Tahu Putih",
+    "qty": 500.0,
+    "satuan": "pcs",
+    "harga": 1300,
+    "subtotal": 650000.0
+   }
+  ],
+  "calc": 1280000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00009",
+  "tanggal": "06/12/2026",
+  "supplier": "Koperasi Konsumen Peduli Bangsa Sejahtera",
+  "total": 65000,
+  "items": [
+   {
+    "nama": "Tahu Putih",
+    "qty": 50.0,
+    "satuan": "pcs",
+    "harga": 1300,
+    "subtotal": 65000.0
+   }
+  ],
+  "calc": 65000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00010",
+  "tanggal": "06/12/2026",
+  "supplier": "Toko Sari Wahyudi",
+  "total": 3672000,
+  "items": [
+   {
+    "nama": "Telor Ayam",
+    "qty": 144.0,
+    "satuan": "kg",
+    "harga": 25500,
+    "subtotal": 3672000.0
+   }
+  ],
+  "calc": 3672000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00011",
+  "tanggal": "07/12/2026",
+  "supplier": "toko afreda",
+  "total": 6802000,
+  "items": [
+   {
+    "nama": "Ayam Potong",
+    "qty": 179.0,
+    "satuan": "kg",
+    "harga": 38000,
+    "subtotal": 6802000.0
+   }
+  ],
+  "calc": 6802000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00012",
+  "tanggal": "07/12/2026",
+  "supplier": "Bapak Angga",
+  "total": 1430000,
+  "items": [
+   {
+    "nama": "Tempe Papan",
+    "qty": 110.0,
+    "satuan": "papan",
+    "harga": 13000,
+    "subtotal": 1430000.0
+   }
+  ],
+  "calc": 1430000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00013",
+  "tanggal": "07/12/2026",
+  "supplier": "Pak Dery - UD Kapareksa",
+  "total": 7476000,
+  "items": [
+   {
+    "nama": "Beras Premium",
+    "qty": 150.0,
+    "satuan": "kg",
+    "harga": 15400,
+    "subtotal": 2310000.0
+   },
+   {
+    "nama": "Jeruk Siam Madu",
+    "qty": 219.0,
+    "satuan": "kg",
+    "harga": 23000,
+    "subtotal": 5037000.0
+   },
+   {
+    "nama": "Kemiri",
+    "qty": 1.0,
+    "satuan": "kg",
+    "harga": 50000,
+    "subtotal": 50000.0
+   },
+   {
+    "nama": "Ketumbar utuh",
+    "qty": 2.0,
+    "satuan": "pcs",
+    "harga": 39500,
+    "subtotal": 79000.0
+   }
+  ],
+  "calc": 7476000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00015",
+  "tanggal": "07/12/2026",
+  "supplier": "Toko Sari Makmur",
+  "total": 490000,
+  "items": [
+   {
+    "nama": "Bawang Merah Kupas",
+    "qty": 3.0,
+    "satuan": "kg",
+    "harga": 35000,
+    "subtotal": 105000.0
+   },
+   {
+    "nama": "Bawang Putih Kupas",
+    "qty": 11.0,
+    "satuan": "kg",
+    "harga": 35000,
+    "subtotal": 385000.0
+   }
+  ],
+  "calc": 490000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00016",
+  "tanggal": "07/12/2026",
+  "supplier": "Toko Sumber Berkat",
+  "total": 1772900,
+  "items": [
+   {
+    "nama": "Gula Pasir",
+    "qty": 14.0,
+    "satuan": "kg",
+    "harga": 19000,
+    "subtotal": 266000.0
+   },
+   {
+    "nama": "Penyedap Rasa (Vitsin)",
+    "qty": 3.0,
+    "satuan": "kg",
+    "harga": 52300,
+    "subtotal": 156900.0
+   },
+   {
+    "nama": "Minyak goreng kemasan 2 liter",
+    "qty": 30.0,
+    "satuan": "kemasan",
+    "harga": 45000,
+    "subtotal": 1350000.0
+   }
+  ],
+  "calc": 1772900.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00017",
+  "tanggal": "07/12/2026",
+  "supplier": "Nurul Alfarizi Mahatir",
+  "total": 3294000,
+  "items": [
+   {
+    "nama": "Bungkul/Bunga kol",
+    "qty": 60.0,
+    "satuan": "kg",
+    "harga": 21000,
+    "subtotal": 1260000.0
+   },
+   {
+    "nama": "Bawang Prei",
+    "qty": 1.0,
+    "satuan": "kg",
+    "harga": 43000,
+    "subtotal": 43000.0
+   },
+   {
+    "nama": "Daun Salam",
+    "qty": 1.0,
+    "satuan": "ikat",
+    "harga": 18000,
+    "subtotal": 18000.0
+   },
+   {
+    "nama": "Jahe",
+    "qty": 4.0,
+    "satuan": "kg",
+    "harga": 24000,
+    "subtotal": 96000.0
+   },
+   {
+    "nama": "Kelapa Parut",
+    "qty": 40.0,
+    "satuan": "biji",
+    "harga": 19000,
+    "subtotal": 760000.0
+   },
+   {
+    "nama": "Kunyit",
+    "qty": 3.0,
+    "satuan": "kg",
+    "harga": 18000,
+    "subtotal": 54000.0
+   },
+   {
+    "nama": "Cabe Merah/Lombok Besar",
+    "qty": 3.0,
+    "satuan": "kg",
+    "harga": 45000,
+    "subtotal": 135000.0
+   },
+   {
+    "nama": "Wortel",
+    "qty": 58.0,
+    "satuan": "kg",
+    "harga": 16000,
+    "subtotal": 928000.0
+   }
+  ],
+  "calc": 3294000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00018",
+  "tanggal": "08/12/2026",
+  "supplier": "Toko Sumber Berkat",
+  "total": 1917500,
+  "items": [
+   {
+    "nama": "Gula Pasir",
+    "qty": 11.0,
+    "satuan": "kg",
+    "harga": 19000,
+    "subtotal": 209000.0
+   },
+   {
+    "nama": "Penyedap Rasa (Vitsin)",
+    "qty": 5.0,
+    "satuan": "kg",
+    "harga": 52300,
+    "subtotal": 261500.0
+   },
+   {
+    "nama": "Minyak goreng kemasan 2 liter",
+    "qty": 30.0,
+    "satuan": "kemasan",
+    "harga": 45000,
+    "subtotal": 1350000.0
+   },
+   {
+    "nama": "Royco Serbaguna",
+    "qty": 1.0,
+    "satuan": "kg",
+    "harga": 45000,
+    "subtotal": 45000.0
+   },
+   {
+    "nama": "Tepung Tapioka",
+    "qty": 4.0,
+    "satuan": "kg",
+    "harga": 13000,
+    "subtotal": 52000.0
+   }
+  ],
+  "calc": 1917500.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00019",
+  "tanggal": "08/12/2026",
+  "supplier": "Toko Sari Makmur",
+  "total": 960000,
+  "items": [
+   {
+    "nama": "Bawang Putih Kupas",
+    "qty": 7.0,
+    "satuan": "kg",
+    "harga": 35000,
+    "subtotal": 245000.0
+   },
+   {
+    "nama": "Tahu Putih",
+    "qty": 550.0,
+    "satuan": "pcs",
+    "harga": 1300,
+    "subtotal": 715000.0
+   }
+  ],
+  "calc": 960000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00020",
+  "tanggal": "08/12/2026",
+  "supplier": "Pak Dery - UD Kapareksa",
+  "total": 2583000,
+  "items": [
+   {
+    "nama": "Beras Premium",
+    "qty": 150.0,
+    "satuan": "kg",
+    "harga": 15400,
+    "subtotal": 2310000.0
+   },
+   {
+    "nama": "Ketumbar utuh",
+    "qty": 1.0,
+    "satuan": "pcs",
+    "harga": 39500,
+    "subtotal": 39500.0
+   },
+   {
+    "nama": "Lada Putih Bubuk",
+    "qty": 2.0,
+    "satuan": "pcs",
+    "harga": 116750,
+    "subtotal": 233500.0
+   }
+  ],
+  "calc": 2583000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00021",
+  "tanggal": "08/12/2026",
+  "supplier": "Nurul Alfarizi Mahatir",
+  "total": 2423000,
+  "items": [
+   {
+    "nama": "Bawang Prei",
+    "qty": 15.0,
+    "satuan": "kg",
+    "harga": 24000,
+    "subtotal": 360000.0
+   },
+   {
+    "nama": "Kunyit",
+    "qty": 8.0,
+    "satuan": "kg",
+    "harga": 18000,
+    "subtotal": 144000.0
+   },
+   {
+    "nama": "Cabe Merah/Lombok Besar",
+    "qty": 2.0,
+    "satuan": "kg",
+    "harga": 45000,
+    "subtotal": 90000.0
+   },
+   {
+    "nama": "Sawi Putih",
+    "qty": 59.0,
+    "satuan": "kg",
+    "harga": 14000,
+    "subtotal": 826000.0
+   },
+   {
+    "nama": "Wortel",
+    "qty": 59.0,
+    "satuan": "kg",
+    "harga": 17000,
+    "subtotal": 1003000.0
+   }
+  ],
+  "calc": 2423000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00022",
+  "tanggal": "08/12/2026",
+  "supplier": "Koperasi Konsumen Peduli Bangsa Sejahtera",
+  "total": 635000,
+  "items": [
+   {
+    "nama": "Bawang Merah Kupas",
+    "qty": 5.0,
+    "satuan": "kg",
+    "harga": 35000,
+    "subtotal": 175000.0
+   },
+   {
+    "nama": "Tepung Terigu",
+    "qty": 7.0,
+    "satuan": "kg",
+    "harga": 13000,
+    "subtotal": 91000.0
+   },
+   {
+    "nama": "Garam daun",
+    "qty": 13.0,
+    "satuan": "bungkus",
+    "harga": 3000,
+    "subtotal": 39000.0
+   },
+   {
+    "nama": "Kemiri",
+    "qty": 3.0,
+    "satuan": "kg",
+    "harga": 50000,
+    "subtotal": 150000.0
+   },
+   {
+    "nama": "Royco Serbaguna",
+    "qty": 4.0,
+    "satuan": "kg",
+    "harga": 45000,
+    "subtotal": 180000.0
+   }
+  ],
+  "calc": 635000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00023",
+  "tanggal": "08/12/2026",
+  "supplier": "Toko Sari Wahyudi",
+  "total": 3850000,
+  "items": [
+   {
+    "nama": "Telor Ayam",
+    "qty": 154.0,
+    "satuan": "kg",
+    "harga": 25000,
+    "subtotal": 3850000.0
+   }
+  ],
+  "calc": 3850000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00024",
+  "tanggal": "08/12/2026",
+  "supplier": "Pak Alex",
+  "total": 3850000,
+  "items": [
+   {
+    "nama": "Anggur",
+    "qty": 70.0,
+    "satuan": "kg",
+    "harga": 55000,
+    "subtotal": 3850000.0
+   }
+  ],
+  "calc": 3850000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00025",
+  "tanggal": "09/12/2026",
+  "supplier": "Toko Sumber Berkat",
+  "total": 1936800,
+  "items": [
+   {
+    "nama": "Gula Pasir",
+    "qty": 12.0,
+    "satuan": "kg",
+    "harga": 19000,
+    "subtotal": 228000.0
+   },
+   {
+    "nama": "Penyedap Rasa (Vitsin)",
+    "qty": 6.0,
+    "satuan": "kg",
+    "harga": 52300,
+    "subtotal": 313800.0
+   },
+   {
+    "nama": "Minyak goreng kemasan 2 liter",
+    "qty": 24.0,
+    "satuan": "kemasan",
+    "harga": 45000,
+    "subtotal": 1080000.0
+   },
+   {
+    "nama": "Royco Serbaguna",
+    "qty": 7.0,
+    "satuan": "kg",
+    "harga": 45000,
+    "subtotal": 315000.0
+   }
+  ],
+  "calc": 1936800.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00026",
+  "tanggal": "09/12/2026",
+  "supplier": "Nurul Alfarizi Mahatir",
+  "total": 2000000,
+  "items": [
+   {
+    "nama": "Jahe",
+    "qty": 2.0,
+    "satuan": "kg",
+    "harga": 24000,
+    "subtotal": 48000.0
+   },
+   {
+    "nama": "Kunyit",
+    "qty": 3.0,
+    "satuan": "kg",
+    "harga": 18000,
+    "subtotal": 54000.0
+   },
+   {
+    "nama": "Lengkuas",
+    "qty": 1.0,
+    "satuan": "kg",
+    "harga": 12000,
+    "subtotal": 12000.0
+   },
+   {
+    "nama": "Cabe Merah/Lombok Besar",
+    "qty": 2.0,
+    "satuan": "kg",
+    "harga": 44000,
+    "subtotal": 88000.0
+   },
+   {
+    "nama": "Timun",
+    "qty": 54.0,
+    "satuan": "kg",
+    "harga": 14000,
+    "subtotal": 756000.0
+   },
+   {
+    "nama": "Tomat",
+    "qty": 5.0,
+    "satuan": "kg",
+    "harga": 14000,
+    "subtotal": 70000.0
+   },
+   {
+    "nama": "Wortel",
+    "qty": 54.0,
+    "satuan": "kg",
+    "harga": 18000,
+    "subtotal": 972000.0
+   }
+  ],
+  "calc": 2000000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00027",
+  "tanggal": "09/12/2026",
+  "supplier": "Bapak Aan",
+  "total": 3850000,
+  "items": [
+   {
+    "nama": "Anggur",
+    "qty": 70.0,
+    "satuan": "kg",
+    "harga": 55000,
+    "subtotal": 3850000.0
+   }
+  ],
+  "calc": 3850000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00028",
+  "tanggal": "09/12/2026",
+  "supplier": "Bapak Angga",
+  "total": 1274000,
+  "items": [
+   {
+    "nama": "Tempe Papan",
+    "qty": 98.0,
+    "satuan": "papan",
+    "harga": 13000,
+    "subtotal": 1274000.0
+   }
+  ],
+  "calc": 1274000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00029",
+  "tanggal": "09/12/2026",
+  "supplier": "Pak Dery - UD Kapareksa",
+  "total": 7236750,
+  "items": [
+   {
+    "nama": "Beras Premium",
+    "qty": 150.0,
+    "satuan": "kg",
+    "harga": 15400,
+    "subtotal": 2310000.0
+   },
+   {
+    "nama": "Ayam Fillet",
+    "qty": 89.0,
+    "satuan": "kg",
+    "harga": 51000,
+    "subtotal": 4539000.0
+   },
+   {
+    "nama": "Jahe Bubuk",
+    "qty": 2.0,
+    "satuan": "pcs",
+    "harga": 74000,
+    "subtotal": 148000.0
+   },
+   {
+    "nama": "Kemiri",
+    "qty": 1.5,
+    "satuan": "kg",
+    "harga": 50000,
+    "subtotal": 75000.0
+   },
+   {
+    "nama": "Lada Putih Bubuk",
+    "qty": 1.0,
+    "satuan": "pcs",
+    "harga": 116750,
+    "subtotal": 116750.0
+   },
+   {
+    "nama": "Laos Bubuk",
+    "qty": 1.0,
+    "satuan": "pcs",
+    "harga": 48000,
+    "subtotal": 48000.0
+   }
+  ],
+  "calc": 7236750.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00030",
+  "tanggal": "09/12/2026",
+  "supplier": "Koperasi Konsumen Peduli Bangsa Sejahtera",
+  "total": 865500,
+  "items": [
+   {
+    "nama": "Bawang Putih Kupas",
+    "qty": 6.0,
+    "satuan": "kg",
+    "harga": 35000,
+    "subtotal": 210000.0
+   },
+   {
+    "nama": "Bawang Merah Kupas",
+    "qty": 4.0,
+    "satuan": "kg",
+    "harga": 35000,
+    "subtotal": 140000.0
+   },
+   {
+    "nama": "Kecap Manis",
+    "qty": 1.0,
+    "satuan": "jerigen",
+    "harga": 198000,
+    "subtotal": 198000.0
+   },
+   {
+    "nama": "Royco Serbaguna",
+    "qty": 1.0,
+    "satuan": "kg",
+    "harga": 45000,
+    "subtotal": 45000.0
+   },
+   {
+    "nama": "Lada Putih Bubuk",
+    "qty": 2.0,
+    "satuan": "pcs",
+    "harga": 116750,
+    "subtotal": 233500.0
+   },
+   {
+    "nama": "Garam daun",
+    "qty": 13.0,
+    "satuan": "bungkus",
+    "harga": 3000,
+    "subtotal": 39000.0
+   }
+  ],
+  "calc": 865500.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00032",
+  "tanggal": "10/12/2026",
+  "supplier": "Pak Dery - UD Kapareksa",
+  "total": 6976000,
+  "items": [
+   {
+    "nama": "Beras Premium",
+    "qty": 150.0,
+    "satuan": "kg",
+    "harga": 15400,
+    "subtotal": 2310000.0
+   },
+   {
+    "nama": "Ayam Fillet",
+    "qty": 88.0,
+    "satuan": "kg",
+    "harga": 51000,
+    "subtotal": 4488000.0
+   },
+   {
+    "nama": "Bawang Putih Bubuk",
+    "qty": 1.0,
+    "satuan": "pcs",
+    "harga": 60000,
+    "subtotal": 60000.0
+   },
+   {
+    "nama": "Saos Raja Rasa",
+    "qty": 1.0,
+    "satuan": "botol",
+    "harga": 55000,
+    "subtotal": 55000.0
+   },
+   {
+    "nama": "Saori Saos Tiram",
+    "qty": 1.0,
+    "satuan": "botol",
+    "harga": 63000,
+    "subtotal": 63000.0
+   }
+  ],
+  "calc": 6976000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00033",
+  "tanggal": "10/12/2026",
+  "supplier": "Pak Alex",
+  "total": 3304000,
+  "items": [
+   {
+    "nama": "Pakcoy Organik",
+    "qty": 118.0,
+    "satuan": "kg",
+    "harga": 28000,
+    "subtotal": 3304000.0
+   }
+  ],
+  "calc": 3304000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00034",
+  "tanggal": "10/12/2026",
+  "supplier": "Toko Sari Makmur",
+  "total": 715000,
+  "items": [
+   {
+    "nama": "Tahu Putih",
+    "qty": 550.0,
+    "satuan": "pcs",
+    "harga": 1300,
+    "subtotal": 715000.0
+   }
+  ],
+  "calc": 715000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00035",
+  "tanggal": "10/12/2026",
+  "supplier": "Koperasi Konsumen Peduli Bangsa Sejahtera",
+  "total": 6204000,
+  "items": [
+   {
+    "nama": "Kelengkeng",
+    "qty": 132.0,
+    "satuan": "kg",
+    "harga": 47000,
+    "subtotal": 6204000.0
+   }
+  ],
+  "calc": 6204000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00036",
+  "tanggal": "10/12/2026",
+  "supplier": "Toko Sumber Berkat",
+  "total": 1860500,
+  "items": [
+   {
+    "nama": "Gula Pasir",
+    "qty": 7.0,
+    "satuan": "kg",
+    "harga": 19000,
+    "subtotal": 133000.0
+   },
+   {
+    "nama": "Penyedap Rasa (Vitsin)",
+    "qty": 5.0,
+    "satuan": "kg",
+    "harga": 52300,
+    "subtotal": 261500.0
+   },
+   {
+    "nama": "Minyak goreng kemasan 2 liter",
+    "qty": 14.0,
+    "satuan": "kemasan",
+    "harga": 45000,
+    "subtotal": 630000.0
+   },
+   {
+    "nama": "Royco Serbaguna",
+    "qty": 5.0,
+    "satuan": "kg",
+    "harga": 45000,
+    "subtotal": 225000.0
+   },
+   {
+    "nama": "Tepung Tapioka",
+    "qty": 22.0,
+    "satuan": "kg",
+    "harga": 13000,
+    "subtotal": 286000.0
+   },
+   {
+    "nama": "Tepung Terigu",
+    "qty": 25.0,
+    "satuan": "kg",
+    "harga": 13000,
+    "subtotal": 325000.0
+   }
+  ],
+  "calc": 1860500.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00037",
+  "tanggal": "10/12/2026",
+  "supplier": "Koperasi Konsumen Peduli Bangsa Sejahtera",
+  "total": 1197250,
+  "items": [
+   {
+    "nama": "Sodakue",
+    "qty": 1.0,
+    "satuan": "pcs",
+    "harga": 8000,
+    "subtotal": 8000.0
+   },
+   {
+    "nama": "Garam daun",
+    "qty": 14.0,
+    "satuan": "bungkus",
+    "harga": 3000,
+    "subtotal": 42000.0
+   },
+   {
+    "nama": "Lada Putih Bubuk",
+    "qty": 3.0,
+    "satuan": "pcs",
+    "harga": 116750,
+    "subtotal": 350250.0
+   },
+   {
+    "nama": "Saos Tomat",
+    "qty": 1.0,
+    "satuan": "jerigen",
+    "harga": 198000,
+    "subtotal": 198000.0
+   },
+   {
+    "nama": "Saos Sambal",
+    "qty": 1.0,
+    "satuan": "jerigen",
+    "harga": 198000,
+    "subtotal": 198000.0
+   },
+   {
+    "nama": "Bawang Putih Bubuk",
+    "qty": 5.0,
+    "satuan": "pcs",
+    "harga": 35000,
+    "subtotal": 175000.0
+   },
+   {
+    "nama": "Saori Saos Tiram",
+    "qty": 2.0,
+    "satuan": "botol",
+    "harga": 63000,
+    "subtotal": 126000.0
+   },
+   {
+    "nama": "Saos Raja Rasa",
+    "qty": 1.0,
+    "satuan": "botol",
+    "harga": 55000,
+    "subtotal": 55000.0
+   },
+   {
+    "nama": "Minyak goreng kemasan 2 liter",
+    "qty": 1.0,
+    "satuan": "kemasan",
+    "harga": 45000,
+    "subtotal": 45000.0
+   }
+  ],
+  "calc": 1197250.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00039",
+  "tanggal": "13/12/2026",
+  "supplier": "Nurul Alfarizi Mahatir",
+  "total": 2056000,
+  "items": [
+   {
+    "nama": "Kecambah",
+    "qty": 54.0,
+    "satuan": "kg",
+    "harga": 15000,
+    "subtotal": 810000.0
+   },
+   {
+    "nama": "Kencur",
+    "qty": 2.0,
+    "satuan": "kg",
+    "harga": 65000,
+    "subtotal": 130000.0
+   },
+   {
+    "nama": "Kunyit",
+    "qty": 2.0,
+    "satuan": "kg",
+    "harga": 18000,
+    "subtotal": 36000.0
+   },
+   {
+    "nama": "Wortel",
+    "qty": 54.0,
+    "satuan": "kg",
+    "harga": 20000,
+    "subtotal": 1080000.0
+   }
+  ],
+  "calc": 2056000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00041",
+  "tanggal": "13/12/2026",
+  "supplier": "Jamiatun ( Pak RT )",
+  "total": 517000,
+  "items": [
+   {
+    "nama": "Saos Sambal",
+    "qty": 1.0,
+    "satuan": "jerigen",
+    "harga": 198000,
+    "subtotal": 198000.0
+   },
+   {
+    "nama": "Saos Tomat",
+    "qty": 6.0,
+    "satuan": "kg",
+    "harga": 16500,
+    "subtotal": 99000.0
+   },
+   {
+    "nama": "Kecap Manis",
+    "qty": 1.0,
+    "satuan": "jerigen",
+    "harga": 220000,
+    "subtotal": 220000.0
+   }
+  ],
+  "calc": 517000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00042",
+  "tanggal": "13/12/2026",
+  "supplier": "Toko Sumber Berkat",
+  "total": 650000,
+  "items": [
+   {
+    "nama": "Tahu Putih",
+    "qty": 500.0,
+    "satuan": "pcs",
+    "harga": 1300,
+    "subtotal": 650000.0
+   }
+  ],
+  "calc": 650000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00044",
+  "tanggal": "13/12/2026",
+  "supplier": "Pak Dery - UD Kapareksa",
+  "total": 8599500,
+  "items": [
+   {
+    "nama": "Beras Premium",
+    "qty": 150.0,
+    "satuan": "kg",
+    "harga": 15400,
+    "subtotal": 2310000.0
+   },
+   {
+    "nama": "Fiber Creame",
+    "qty": 5.0,
+    "satuan": "pcs",
+    "harga": 160000,
+    "subtotal": 800000.0
+   },
+   {
+    "nama": "Jeruk Siam Madu",
+    "qty": 219.0,
+    "satuan": "kg",
+    "harga": 24000,
+    "subtotal": 5256000.0
+   },
+   {
+    "nama": "Lada Putih Bubuk",
+    "qty": 2.0,
+    "satuan": "pcs",
+    "harga": 116750,
+    "subtotal": 233500.0
+   }
+  ],
+  "calc": 8599500.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00045",
+  "tanggal": "13/12/2026",
+  "supplier": "Toko Sari Wahyudi",
+  "total": 3564000,
+  "items": [
+   {
+    "nama": "Telor Ayam",
+    "qty": 132.0,
+    "satuan": "kg",
+    "harga": 27000,
+    "subtotal": 3564000.0
+   }
+  ],
+  "calc": 3564000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00047",
+  "tanggal": "14/12/2026",
+  "supplier": "Bapak Angga",
+  "total": 1274000,
+  "items": [
+   {
+    "nama": "Tempe Papan",
+    "qty": 98.0,
+    "satuan": "papan",
+    "harga": 13000,
+    "subtotal": 1274000.0
+   }
+  ],
+  "calc": 1274000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00048",
+  "tanggal": "14/12/2026",
+  "supplier": "Pak Alex",
+  "total": 3850000,
+  "items": [
+   {
+    "nama": "Anggur",
+    "qty": 70.0,
+    "satuan": "kg",
+    "harga": 55000,
+    "subtotal": 3850000.0
+   }
+  ],
+  "calc": 3850000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00049",
+  "tanggal": "14/12/2026",
+  "supplier": "Toko Sumber Berkat",
+  "total": 1602200,
+  "items": [
+   {
+    "nama": "Minyak goreng kemasan 2 liter",
+    "qty": 24.0,
+    "satuan": "kemasan",
+    "harga": 45000,
+    "subtotal": 1080000.0
+   },
+   {
+    "nama": "Gula Pasir",
+    "qty": 7.0,
+    "satuan": "kg",
+    "harga": 19000,
+    "subtotal": 133000.0
+   },
+   {
+    "nama": "Penyedap Rasa (Vitsin)",
+    "qty": 4.0,
+    "satuan": "kg",
+    "harga": 52300,
+    "subtotal": 209200.0
+   },
+   {
+    "nama": "Royco Serbaguna",
+    "qty": 4.0,
+    "satuan": "kg",
+    "harga": 45000,
+    "subtotal": 180000.0
+   }
+  ],
+  "calc": 1602200.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00051",
+  "tanggal": "14/12/2026",
+  "supplier": "Nurul Alfarizi Mahatir",
+  "total": 2725000,
+  "items": [
+   {
+    "nama": "Cabe Merah/Lombok Besar",
+    "qty": 5.0,
+    "satuan": "kg",
+    "harga": 60000,
+    "subtotal": 300000.0
+   },
+   {
+    "nama": "Sawi hijau",
+    "qty": 59.0,
+    "satuan": "kg",
+    "harga": 14000,
+    "subtotal": 826000.0
+   },
+   {
+    "nama": "Kunyit",
+    "qty": 3.0,
+    "satuan": "kg",
+    "harga": 18000,
+    "subtotal": 54000.0
+   },
+   {
+    "nama": "Jamur Kuping",
+    "qty": 59.0,
+    "satuan": "kg",
+    "harga": 25000,
+    "subtotal": 1475000.0
+   },
+   {
+    "nama": "Cabe Merah/Lombok rawit",
+    "qty": 1.0,
+    "satuan": "kg",
+    "harga": 70000,
+    "subtotal": 70000.0
+   }
+  ],
+  "calc": 2725000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00052",
+  "tanggal": "14/12/2026",
+  "supplier": "Pak Dery - UD Kapareksa",
+  "total": 2983750,
+  "items": [
+   {
+    "nama": "Beras Premium",
+    "qty": 150.0,
+    "satuan": "kg",
+    "harga": 15400,
+    "subtotal": 2310000.0
+   },
+   {
+    "nama": "Lada Putih Bubuk",
+    "qty": 1.0,
+    "satuan": "pcs",
+    "harga": 116750,
+    "subtotal": 116750.0
+   },
+   {
+    "nama": "Bawang Putih Kupas",
+    "qty": 6.0,
+    "satuan": "kg",
+    "harga": 36000,
+    "subtotal": 216000.0
+   },
+   {
+    "nama": "Bawang Merah Kupas",
+    "qty": 4.0,
+    "satuan": "kg",
+    "harga": 36000,
+    "subtotal": 144000.0
+   },
+   {
+    "nama": "Laos Bubuk",
+    "qty": 1.0,
+    "satuan": "pcs",
+    "harga": 48000,
+    "subtotal": 48000.0
+   },
+   {
+    "nama": "Kemiri",
+    "qty": 1.5,
+    "satuan": "kg",
+    "harga": 50000,
+    "subtotal": 75000.0
+   },
+   {
+    "nama": "Jahe Bubuk",
+    "qty": 1.0,
+    "satuan": "pcs",
+    "harga": 74000,
+    "subtotal": 74000.0
+   }
+  ],
+  "calc": 2983750.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00053",
+  "tanggal": "14/12/2026",
+  "supplier": "toko afreda",
+  "total": 6981000,
+  "items": [
+   {
+    "nama": "Ayam Potong",
+    "qty": 179.0,
+    "satuan": "kg",
+    "harga": 39000,
+    "subtotal": 6981000.0
+   }
+  ],
+  "calc": 6981000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00054",
+  "tanggal": "15/12/2026",
+  "supplier": "Nurul Alfarizi Mahatir",
+  "total": 2989000,
+  "items": [
+   {
+    "nama": "Bungkul/Bunga kol",
+    "qty": 108.0,
+    "satuan": "kg",
+    "harga": 23000,
+    "subtotal": 2484000.0
+   },
+   {
+    "nama": "Daun Jeruk",
+    "qty": 1.0,
+    "satuan": "ikat",
+    "harga": 30000,
+    "subtotal": 30000.0
+   },
+   {
+    "nama": "Kunyit",
+    "qty": 3.0,
+    "satuan": "kg",
+    "harga": 18000,
+    "subtotal": 54000.0
+   },
+   {
+    "nama": "Cabe Merah/Lombok Besar",
+    "qty": 5.0,
+    "satuan": "kg",
+    "harga": 65000,
+    "subtotal": 325000.0
+   },
+   {
+    "nama": "Cabe Merah/Lombok kecil",
+    "qty": 1.0,
+    "satuan": "kg",
+    "harga": 70000,
+    "subtotal": 70000.0
+   },
+   {
+    "nama": "Sereh",
+    "qty": 1.0,
+    "satuan": "ikat",
+    "harga": 26000,
+    "subtotal": 26000.0
+   }
+  ],
+  "calc": 2989000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00055",
+  "tanggal": "15/12/2026",
+  "supplier": "Pak Dery - UD Kapareksa",
+  "total": 3108750,
+  "items": [
+   {
+    "nama": "Beras Premium",
+    "qty": 150.0,
+    "satuan": "kg",
+    "harga": 15400,
+    "subtotal": 2310000.0
+   },
+   {
+    "nama": "Bawang Putih Bubuk",
+    "qty": 2.0,
+    "satuan": "pcs",
+    "harga": 60000,
+    "subtotal": 120000.0
+   },
+   {
+    "nama": "Lada Putih Bubuk",
+    "qty": 1.0,
+    "satuan": "pcs",
+    "harga": 116750,
+    "subtotal": 116750.0
+   },
+   {
+    "nama": "Bawang Putih Kupas",
+    "qty": 6.0,
+    "satuan": "kg",
+    "harga": 36000,
+    "subtotal": 216000.0
+   },
+   {
+    "nama": "Garam daun",
+    "qty": 15.0,
+    "satuan": "bungkus",
+    "harga": 3000,
+    "subtotal": 45000.0
+   },
+   {
+    "nama": "Kemiri",
+    "qty": 1.0,
+    "satuan": "kg",
+    "harga": 50000,
+    "subtotal": 50000.0
+   },
+   {
+    "nama": "Ketumbar Bubuk",
+    "qty": 1.0,
+    "satuan": "pcs",
+    "harga": 55000,
+    "subtotal": 55000.0
+   },
+   {
+    "nama": "Laos Bubuk",
+    "qty": 1.0,
+    "satuan": "pcs",
+    "harga": 48000,
+    "subtotal": 48000.0
+   },
+   {
+    "nama": "Jahe Bubuk",
+    "qty": 2.0,
+    "satuan": "pcs",
+    "harga": 74000,
+    "subtotal": 148000.0
+   }
+  ],
+  "calc": 3108750.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00056",
+  "tanggal": "15/12/2026",
+  "supplier": "Bapak Aan",
+  "total": 3850000,
+  "items": [
+   {
+    "nama": "Anggur",
+    "qty": 70.0,
+    "satuan": "kg",
+    "harga": 55000,
+    "subtotal": 3850000.0
+   }
+  ],
+  "calc": 3850000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00057",
+  "tanggal": "15/12/2026",
+  "supplier": "Toko Sari Wahyudi",
+  "total": 3932500,
+  "items": [
+   {
+    "nama": "Telor Ayam",
+    "qty": 143.0,
+    "satuan": "kg",
+    "harga": 27500,
+    "subtotal": 3932500.0
+   }
+  ],
+  "calc": 3932500.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00058",
+  "tanggal": "15/12/2026",
+  "supplier": "Koperasi Konsumen Peduli Bangsa Sejahtera",
+  "total": 2118800,
+  "items": [
+   {
+    "nama": "Royco Serbaguna",
+    "qty": 6.0,
+    "satuan": "kg",
+    "harga": 45000,
+    "subtotal": 270000.0
+   },
+   {
+    "nama": "Penyedap Rasa (Vitsin)",
+    "qty": 6.0,
+    "satuan": "kg",
+    "harga": 52300,
+    "subtotal": 313800.0
+   },
+   {
+    "nama": "Kecap Manis",
+    "qty": 2.0,
+    "satuan": "jerigen",
+    "harga": 210000,
+    "subtotal": 420000.0
+   },
+   {
+    "nama": "Tepung Terigu",
+    "qty": 2.0,
+    "satuan": "sak",
+    "harga": 325000,
+    "subtotal": 650000.0
+   },
+   {
+    "nama": "Tepung Maizena",
+    "qty": 15.0,
+    "satuan": "kg",
+    "harga": 31000,
+    "subtotal": 465000.0
+   }
+  ],
+  "calc": 2118800.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00059",
+  "tanggal": "15/12/2026",
+  "supplier": "Toko Sumber Berkat",
+  "total": 2119500,
+  "items": [
+   {
+    "nama": "Bawang Merah Kupas",
+    "qty": 4.0,
+    "satuan": "kg",
+    "harga": 36000,
+    "subtotal": 144000.0
+   },
+   {
+    "nama": "Gula Pasir",
+    "qty": 7.0,
+    "satuan": "kg",
+    "harga": 19000,
+    "subtotal": 133000.0
+   },
+   {
+    "nama": "Minyak goreng kemasan 2 liter",
+    "qty": 25.0,
+    "satuan": "kemasan",
+    "harga": 45000,
+    "subtotal": 1125000.0
+   },
+   {
+    "nama": "Tahu Putih",
+    "qty": 500.0,
+    "satuan": "pcs",
+    "harga": 1300,
+    "subtotal": 650000.0
+   },
+   {
+    "nama": "Gula Merah",
+    "qty": 3.0,
+    "satuan": "kg",
+    "harga": 22500,
+    "subtotal": 67500.0
+   }
+  ],
+  "calc": 2119500.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00060",
+  "tanggal": "16/12/2026",
+  "supplier": "Toko Sari Wahyudi",
+  "total": 330000,
+  "items": [
+   {
+    "nama": "Telor Ayam",
+    "qty": 12.0,
+    "satuan": "kg",
+    "harga": 27500,
+    "subtotal": 330000.0
+   }
+  ],
+  "calc": 330000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00061",
+  "tanggal": "16/12/2026",
+  "supplier": "Nurul Alfarizi Mahatir",
+  "total": 2160000,
+  "items": [
+   {
+    "nama": "Wortel",
+    "qty": 54.0,
+    "satuan": "kg",
+    "harga": 20000,
+    "subtotal": 1080000.0
+   },
+   {
+    "nama": "Jagung Pipil",
+    "qty": 54.0,
+    "satuan": "kg",
+    "harga": 20000,
+    "subtotal": 1080000.0
+   }
+  ],
+  "calc": 2160000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00062",
+  "tanggal": "16/12/2026",
+  "supplier": "Bapak Aan",
+  "total": 6390000,
+  "items": [
+   {
+    "nama": "Ikan Dori",
+    "qty": 90.0,
+    "satuan": "kg",
+    "harga": 71000,
+    "subtotal": 6390000.0
+   }
+  ],
+  "calc": 6390000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00063",
+  "tanggal": "16/12/2026",
+  "supplier": "Pak Alex",
+  "total": 6110000,
+  "items": [
+   {
+    "nama": "Kelengkeng",
+    "qty": 130.0,
+    "satuan": "kg",
+    "harga": 47000,
+    "subtotal": 6110000.0
+   }
+  ],
+  "calc": 6110000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00064",
+  "tanggal": "16/12/2026",
+  "supplier": "Bapak Angga",
+  "total": 1274000,
+  "items": [
+   {
+    "nama": "Tempe Papan",
+    "qty": 98.0,
+    "satuan": "papan",
+    "harga": 13000,
+    "subtotal": 1274000.0
+   }
+  ],
+  "calc": 1274000.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00065",
+  "tanggal": "16/12/2026",
+  "supplier": "Koperasi Konsumen Peduli Bangsa Sejahtera",
+  "total": 1287500,
+  "items": [
+   {
+    "nama": "Kecap Manis",
+    "qty": 1.0,
+    "satuan": "jerigen",
+    "harga": 210000,
+    "subtotal": 210000.0
+   },
+   {
+    "nama": "Kecap Asin",
+    "qty": 1.0,
+    "satuan": "jerigen",
+    "harga": 195000,
+    "subtotal": 195000.0
+   },
+   {
+    "nama": "Royco Serbaguna",
+    "qty": 5.0,
+    "satuan": "kg",
+    "harga": 45000,
+    "subtotal": 225000.0
+   },
+   {
+    "nama": "Penyedap Rasa (Vitsin)",
+    "qty": 5.0,
+    "satuan": "kg",
+    "harga": 52300,
+    "subtotal": 261500.0
+   },
+   {
+    "nama": "Saos Tomat",
+    "qty": 1.0,
+    "satuan": "jerigen",
+    "harga": 198000,
+    "subtotal": 198000.0
+   },
+   {
+    "nama": "Saos Sambal",
+    "qty": 1.0,
+    "satuan": "jerigen",
+    "harga": 198000,
+    "subtotal": 198000.0
+   }
+  ],
+  "calc": 1287500.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00066",
+  "tanggal": "16/12/2026",
+  "supplier": "Pak Dery - UD Kapareksa",
+  "total": 3144650,
+  "items": [
+   {
+    "nama": "Beras Premium",
+    "qty": 150.0,
+    "satuan": "kg",
+    "harga": 15400,
+    "subtotal": 2310000.0
+   },
+   {
+    "nama": "Kacang Polong",
+    "qty": 9.0,
+    "satuan": "kg",
+    "harga": 58000,
+    "subtotal": 522000.0
+   },
+   {
+    "nama": "Lada Putih Bubuk",
+    "qty": 1.0,
+    "satuan": "pcs",
+    "harga": 116750,
+    "subtotal": 116750.0
+   },
+   {
+    "nama": "Saori Saos Tiram",
+    "qty": 1.0,
+    "satuan": "botol",
+    "harga": 63000,
+    "subtotal": 63000.0
+   },
+   {
+    "nama": "Lada Hitam bubuk",
+    "qty": 1.0,
+    "satuan": "pcs",
+    "harga": 132900,
+    "subtotal": 132900.0
+   }
+  ],
+  "calc": 3144650.0,
+  "ok": true
+ },
+ {
+  "pi": "PI.2026.12.00067",
+  "tanggal": "16/12/2026",
+  "supplier": "Toko Sumber Berkat",
+  "total": 1711000,
+  "items": [
+   {
+    "nama": "Bawang Merah Kupas",
+    "qty": 1.0,
+    "satuan": "kg",
+    "harga": 36000,
+    "subtotal": 36000.0
+   },
+   {
+    "nama": "Gula Pasir",
+    "qty": 5.0,
+    "satuan": "kg",
+    "harga": 19000,
+    "subtotal": 95000.0
+   },
+   {
+    "nama": "Minyak goreng kemasan 2 liter",
+    "qty": 26.0,
+    "satuan": "kemasan",
+    "harga": 45000,
+    "subtotal": 1170000.0
+   },
+   {
+    "nama": "Tepung Tapioka",
+    "qty": 11.0,
+    "satuan": "kg",
+    "harga": 13000,
+    "subtotal": 143000.0
+   },
+   {
+    "nama": "Bawang Putih Kupas",
+    "qty": 2.0,
+    "satuan": "kg",
+    "harga": 36000,
+    "subtotal": 72000.0
+   },
+   {
+    "nama": "Tepung Terigu",
+    "qty": 15.0,
+    "satuan": "kg",
+    "harga": 13000,
+    "subtotal": 195000.0
+   }
+  ],
+  "calc": 1711000.0,
+  "ok": true
+ }
+]
