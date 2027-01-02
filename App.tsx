@@ -731,7 +731,7 @@ try{ if(typeof window!=='undefined'){ setTimeout(()=>{ try{ void ensureRiwayatVe
 const PERSEDIAAN_BARU_MUTASI_COLLECTION = 'sppg_persediaan_mutasi_baru';
 const PERSEDIAAN_JENIS = ['Bahan Baku','Bahan Habis Pakai','Operasional'];
 const PERSEDIAAN_KUNCI_COLLECTIONS = ['sppg_kunci_periode','sppg_kunci','sppg_periode_terkunci','sppg_tutup_periode','sppg_tutup_buku'];
-function PersediaanPage(){
+function PersediaanPageLama(){
   const [periode,setPeriode]=useState(()=>todayISO.slice(0,7));
   const [sppgNama,setSppgNama]=useState('SPPG SUKODONO KEBONAGUNG 1');
   const [mutasi,setMutasi]=useState<AnyRec[]>([]);
@@ -4123,7 +4123,7 @@ function JurnalUmumPage(){
   </section>;
 }
 function RekapPorsiPage(){ return <RekapPorsiLampiranPage/>; }
-function BukuKasUmumPage(){ return null; }
+function BukuKasUmumPageKosong(){ return null; }
 function __BukuKasUmumRemoved(){
   // BKU BACA SAJA: tidak ada form Tambah / Edit / Hapus di halaman ini.
   // Isi dirangkum otomatis dari transaksi yang tersimpan di koleksi sumbernya.
