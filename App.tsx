@@ -4,9 +4,9 @@ import { ensureRiwayatVersiPecahModul, ensureRiwayatVersiAcuanSpsTerbaru, ensure
 import { MENUS, HIDDEN_MENU_KEYS, ASLAP_MENU_UTAMA_ORDER, OPERASIONAL_SUBMENU_ORDER, PENGAWAS_GIZI_MENU_ORDER, PENGAWAS_KEUANGAN_MENU_ORDER, getSafeMenusForRole, getOperasionalSubmenus } from "./menus";
 import { ensureRiwayatVersiSembunyikanNeracaAslap, ensureRiwayatVersiSembunyikanLabaRugiAslap, ensureRiwayatVersiHapusPmKecilBesarSps, ensureRiwayatVersiDaftarSekolahSpsTotalPm, ensureRiwayatVersiUrutkanMenuPengawasKeuangan, ensureRiwayatVersiHapusAuditInternal, ensureRiwayatVersiSembunyikanSemuaGantiPeran } from "./riwayatEnsures";
 import { createPortal } from 'react-dom';
-import kopBgnUrl from "container:///mnt/data/src/assets/093cbddffeb988e5-kop_bgn.png";
-import logoBgnKopUrl from "container:///mnt/data/src/assets/c67ad16ac1aff816-logo_bgn_kop.png";
-import kopBgnResmiUrl from "container:///mnt/data/src/assets/314e0f83e71e179f-kop_bgn.png";
+import kopBgnUrl from "./assets/093cbddffeb988e5-kop_bgn.png";
+import logoBgnKopUrl from "./assets/c67ad16ac1aff816-logo_bgn_kop.png";
+import kopBgnResmiUrl from "./assets/314e0f83e71e179f-kop_bgn.png";
 import poFinal58Json from "./assets/1ba66cc23c5d0031-po_final_58.json";
 import { buildBukuRows } from "./bukuRows";
 import { unduhExcelBku, ensureRiwayatVersiUnduhExcelBku } from "./unduhExcelBku";
