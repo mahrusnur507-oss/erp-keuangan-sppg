@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { fmtRp, todayISO } from './format';
-import kopBgnUrl from "container:///mnt/data/src/assets/093cbddffeb988e5-kop_bgn.png";
-import logoBgnKopUrl from "container:///mnt/data/src/assets/c67ad16ac1aff816-logo_bgn_kop.png";
+import kopBgnUrl from "./assets/093cbddffeb988e5-kop_bgn.png";
+import logoBgnKopUrl from "./assets/c67ad16ac1aff816-logo_bgn_kop.png";
 
 // Buku Bantu Dana Operasional — Lampiran X.e, Step 3.
 // BACA SAJA. Tanpa form input data baru, tanpa tombol simpan/cetak,
