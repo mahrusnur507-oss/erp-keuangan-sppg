@@ -383,7 +383,7 @@ export default function BukuBantuDanaOperasional() {
         };
 
         // Operasional murni + Survey (sppg_ops)
-        (ops || []).forEach((rec: any) => { pushTx(rec.value || {}, 'Operasional'); });
+        (ops || []).forEach((rec: any) => { pushTx(rec.value || {}, 'Operasional'); const vAdm:any=rec.value||{}; const adm=Number(vAdm.biayaAdmin)||0; if(adm>0 && !isDibatalkan(vAdm) && isLunas(vAdm)){ const tAdm=tanggalTransaksiOf(vAdm); if(tAdm) out.push({ tanggal:tAdm, noBukti:String(vAdm.noBukti||vAdm.nomorBukti||vAdm.no||'-').trim()||'-', uraian:'Biaya Admin Bank - '+String(vAdm.item||vAdm.uraian||'Operasional'), jumlah:1, satuan:'-', harga:adm, total:adm, keterangan:'Operasional - Biaya Admin Bank' }); } });
         // PIC Sekolah — Operasional (1 bukti = 1 baris: Jumlah 1, Satuan -, Harga = Nominal)
         (pic || []).forEach((rec: any) => { pushTx(rec.value || {}, 'PIC Sekolah', true); });
         // Kader — Operasional
@@ -663,4 +663,3 @@ export default function BukuBantuDanaOperasional() {
     </section>
   );
 }
-

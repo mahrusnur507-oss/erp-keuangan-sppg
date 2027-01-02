@@ -1,5 +1,7 @@
 import { api as apiSupabase } from './core';
 import React, { useEffect, useState } from 'react';
+function expandBiayaAdminOpsIxa(recs:any[]):any[]{ const out:any[]=[]; (recs||[]).forEach((r:any)=>{ out.push(r); const v=r?.value||{}; const adm=Number(v.biayaAdmin)||0; if(adm>0 && !String(v.surveyInvoiceId||'')) out.push({...r,id:String(r.id||'')+'__biaya_admin',value:{...v,nominal:adm,total:adm,biayaAdmin:0,subkategori:'Operasional',sub:'Operasional',item:'Biaya Admin Bank',uraian:'Biaya Admin Bank - '+String(v.item||v.uraian||'Operasional'),keterangan:'Pembayaran Biaya Operasional - Biaya Admin Bank'}}); }); return out; }
+
 
 export async function ensureRiwayatVersiIxaStep1(fetchAll:any, api:any){
   try{
@@ -482,7 +484,7 @@ export function IxaBiayaOperasional(props:{tanggal:string; totalOperasional:numb
       setLoading(true);
       try{
         const [ops,reimb,gaji,pic,kader,ins401,ins63551,insMitra,insUmum]=await Promise.all([
-          fetchAllLocalIxaStep3('sppg_ops').catch(()=>[] as any[]),
+          fetchAllLocalIxaStep3('sppg_ops').then((r:any)=>expandBiayaAdminOpsIxa(r||[])).catch(()=>[] as any[]),
           fetchAllLocalIxaStep3('sppg_reimb').catch(()=>[] as any[]),
           fetchAllLocalIxaStep3('sppg_gaji_relawan').catch(()=>[] as any[]),
           fetchAllLocalIxaStep3('sppg_pic_sekolah').catch(()=>[] as any[]),
@@ -645,7 +647,7 @@ export async function muatRincianBahanBakuIxa(fetchAll:any, tanggal:string){
 export async function muatRincianOperasionalIxa(fetchAll:any, tanggal:string){
   const ambil=fetchAll||fetchAllLocalIxaStep3;
   const [ops,reimb,gaji,pic,kader,ins401,ins63551,insMitra,insUmum]=await Promise.all([
-    ambil('sppg_ops').catch(()=>[] as any[]),
+    ambil('sppg_ops').then((r:any)=>expandBiayaAdminOpsIxa(r||[])).catch(()=>[] as any[]),
     ambil('sppg_reimb').catch(()=>[] as any[]),
     ambil('sppg_gaji_relawan').catch(()=>[] as any[]),
     ambil('sppg_pic_sekolah').catch(()=>[] as any[]),
@@ -709,4 +711,3 @@ export async function muatRincianOperasionalIxa(fetchAll:any, tanggal:string){
   });
   return out;
 }
-
